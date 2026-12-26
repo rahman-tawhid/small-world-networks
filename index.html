@@ -1,0 +1,3222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Small-World Networks: How a Few Links Connect Strangers · Visual Stories</title>
+    <meta
+      name="description"
+      content="A few links between far groups bring strangers close, and the same few hold the town together. Add them, cut them and watch a message cross."
+    />
+    <link rel="canonical" href="https://rahman-tawhid.github.io/small-world-networks/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Visual Stories" />
+    <meta property="og:title" content="Small-World Networks: How a Few Links Connect Strangers" />
+    <meta property="og:description" content="A few links between far groups bring strangers close, and the same few hold the town together. Add them, cut them and watch a message cross." />
+    <meta property="og:url" content="https://rahman-tawhid.github.io/small-world-networks/" />
+    <meta property="og:image" content="https://rahman-tawhid.github.io/small-world-networks/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Twenty groups of small standing figures in a ring, in amber, green, pink and blue, with arcs of light joining far groups." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --bg: #05070b;
+  --fg: #f0eee7;
+  --ash: #aab5c1;
+  --line: #28303a;
+  --brass: #e5bc6f;
+  --amber: #ffb652;
+  --blue: #82a6ff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --g: clamp(22px, 4.4vw, 94px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--brass);
+}
+button,
+select,
+summary,
+input[type="range"] {
+  cursor: pointer;
+}
+button,
+.row,
+.head,
+.brand,
+header,
+nav,
+.toolbar,
+.transport,
+.metrics,
+.tools,
+.kicker,
+label {
+  display: flex;
+  align-items: center;
+}
+button {
+  justify-content: center;
+  gap: 9px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.18s, background 0.18s, border-color 0.18s;
+}
+button:hover,
+button[aria-pressed="true"],
+a {
+  color: var(--brass);
+}
+button:disabled,
+input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+  font-weight: 400;
+}
+header {
+  margin: 0 var(--g);
+  height: clamp(56px, 8svh, 78px);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  flex: none;
+}
+.brand {
+  font: 23px var(--serif);
+  letter-spacing: -0.045em;
+  gap: 12px;
+}
+.brand svg {
+  color: var(--brass);
+  width: 36px;
+  height: 36px;
+}
+nav {
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(8px, 2vw, 38px);
+}
+nav button {
+  height: 100%;
+  color: var(--ash);
+  position: relative;
+}
+nav button[aria-pressed="true"]:after {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 9px;
+}
+#about {
+  padding-right: 0;
+}
+.micro,
+.kicker,
+.metrics span {
+  font: 600 11px/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ash);
+}
+.kicker {
+  color: var(--brass);
+  gap: 14px;
+  letter-spacing: 0.2em;
+}
+.kicker i {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+h1 {
+  font: 400 clamp(50px, min(6vw, 13svh), 124px)/0.88 var(--serif);
+  white-space: nowrap;
+  letter-spacing: -0.065em;
+  margin-top: clamp(12px, 2.2svh, 24px);
+}
+h1 em {
+  display: block;
+  color: var(--brass);
+  letter-spacing: -0.07em;
+}
+.sub {
+  font: clamp(19px, 1.55vw, 25px)/1.38 var(--serif);
+  letter-spacing: -0.014em;
+  color: #d0d5d8;
+  margin-top: 12px;
+}
+h2 {
+  font: clamp(32px, 2.95vw, 56px)/1.05 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.lead h2 {
+  margin: 6px 0 10px;
+}
+.body {
+  font: clamp(17px, 1.3vw, 22px)/1.38 var(--serif);
+  letter-spacing: -0.012em;
+  color: #d0d5d8;
+  text-wrap: pretty;
+}
+/* What the step means: the one line a reader should leave with. */
+.point {
+  display: block;
+  border-left: 2px solid var(--brass);
+  padding-left: 14px;
+  margin-bottom: 12px;
+  font: 600 clamp(17px, 1.32vw, 22px)/1.3 var(--serif);
+  letter-spacing: -0.012em;
+  color: #f3d9a4;
+  text-wrap: balance;
+}
+.prompt {
+  color: var(--ash);
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.primary {
+  background: var(--brass);
+  color: var(--bg);
+  border-radius: 100px;
+  font-weight: 600;
+  padding-inline: 22px;
+}
+.primary:hover {
+  color: var(--bg);
+  background: #f5d496;
+}
+.row {
+  gap: 10px;
+}
+#prev,
+#pprev {
+  border: 1px solid #3b454f;
+  border-radius: 50%;
+}
+#view {
+  display: block;
+}
+#figure {
+  position: relative;
+  pointer-events: none;
+}
+#charttitle,
+#charthint,
+.time i {
+  font-weight: inherit;
+  font-style: normal;
+}
+.time #clockname {
+  color: inherit;
+}
+#taphint {
+  position: absolute;
+  top: 14px;
+  left: var(--g);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--brass);
+}
+#taphint i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+#strip .micro span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 10px;
+}
+#chart {
+  display: block;
+  width: 100%;
+}
+#samples {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 0.7vw, 14px);
+  margin: 12px 0 14px;
+}
+#samples button {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #3b454f;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#samples button:hover {
+  border-color: var(--fg);
+}
+#samples button[aria-pressed="true"] {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px var(--brass);
+}
+#samples canvas {
+  display: block;
+  width: 100%;
+}
+#scene {
+  font: 26px/1.2 var(--serif);
+  letter-spacing: -0.025em;
+}
+#scenenote {
+  color: var(--brass);
+  font-size: 13px;
+  margin-top: 3px;
+}
+#predict {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+#ask {
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+#guesses,
+#actions,
+.pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#guesses button,
+#actions button,
+.pairs button {
+  border: 1px solid #3b454f;
+  border-radius: 100px;
+  padding-inline: 15px;
+  color: var(--brass);
+}
+.pairs button {
+  min-height: 38px;
+  font-size: 13px;
+  padding-inline: 13px;
+}
+#guesses button:hover:enabled,
+#actions button:hover,
+.pairs button:hover {
+  border-color: var(--brass);
+}
+#guesses button[aria-pressed="true"] {
+  background: var(--brass);
+  color: var(--bg);
+  opacity: 1;
+}
+#tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #343e49;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 4px 0;
+  flex: none;
+}
+#tools button {
+  padding: 0 2px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#tools button + button {
+  border-left: 1px solid #343e49;
+}
+#tools button[aria-pressed="true"] {
+  background: var(--brass);
+  color: var(--bg);
+}
+#answer {
+  min-height: 4.4em;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #c6d0db;
+}
+summary {
+  font: 600 14px var(--sans);
+  color: var(--brass);
+  min-height: 28px;
+}
+#evidencetext {
+  color: #c6d0db;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#sources {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+}
+#sources a {
+  text-underline-offset: 3px;
+}
+label {
+  gap: 12px;
+  font-size: 14px;
+  min-height: 42px;
+}
+label > span {
+  width: 92px;
+  flex: none;
+}
+label select {
+  margin-left: auto;
+  border: 1px solid #343e49;
+  border-radius: 5px;
+  background: #10151c;
+  padding: 5px 10px;
+  min-height: 36px;
+  width: 62%;
+}
+input[type="range"] {
+  flex: 1;
+  min-width: 40px;
+  height: 34px;
+  margin: 0;
+}
+output {
+  min-width: 4.4em;
+  text-align: right;
+  color: var(--brass);
+}
+option {
+  background: #10161e;
+  color: var(--fg);
+}
+.head {
+  justify-content: space-between;
+}
+#canonical {
+  color: var(--brass);
+  border: 1px solid #343e49;
+  border-radius: 100px;
+  padding-inline: 14px;
+  min-height: 38px;
+}
+.hint {
+  font-size: 13.5px;
+  color: #c6d0db;
+}
+#verdict {
+  font-size: 14px;
+  color: #c6d0db;
+  min-height: 4.3em;
+  padding-top: 6px;
+}
+.toolbar {
+  margin-inline: var(--g);
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  min-height: clamp(66px, 9svh, 102px);
+  gap: 12px;
+}
+#pause {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin-right: 10px;
+}
+.transport select {
+  background: transparent;
+  border: 0;
+  min-height: 44px;
+  width: 58px;
+}
+.time {
+  color: var(--ash);
+  font-size: 14px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.time b {
+  color: var(--fg);
+  font-weight: 500;
+  display: inline-block;
+  min-width: 3.2em;
+}
+.metrics {
+  gap: clamp(14px, 2.8vw, 54px);
+}
+.metrics span {
+  display: block;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+}
+.metrics strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 450;
+  margin-top: 2px;
+  min-width: 5.6em;
+  white-space: nowrap;
+}
+.tools {
+  gap: 6px;
+}
+#trails[aria-pressed="false"] {
+  color: var(--ash);
+}
+#export {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  margin-left: 8px;
+}
+dialog {
+  border: 1px solid var(--line);
+  background: #0b1018;
+  color: var(--fg);
+  width: min(640px, 92vw);
+  padding: clamp(22px, 4vw, 54px);
+  max-height: 86svh;
+}
+dialog::backdrop {
+  background: #030508ce;
+}
+dialog form {
+  float: right;
+}
+dialog h2 {
+  margin-top: 16px;
+}
+h3 {
+  font: 24px var(--serif);
+  margin-top: 28px;
+}
+article p {
+  color: #c6d0db;
+  line-height: 1.6;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+[hidden],
+.focus header,
+.focus .panel {
+  display: none !important;
+}
+
+/* Desktop: header, stage, chart and toolbar fill one viewport exactly. The
+   measured floor runs edge to edge behind everything; figure and chart sit on
+   the left, the words on the right over a scrim. */
+@media (min-width: 871px) {
+  body {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  main {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(370px, 36vw, 700px);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  #view {
+    grid-area: 1/1/3/3;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    position: absolute;
+    inset: 0;
+    touch-action: none;
+  }
+  #figure {
+    grid-area: 1/1;
+  }
+  #strip {
+    grid-area: 2/1;
+    position: relative;
+    margin-left: var(--g);
+    padding: 10px 0 8px;
+    border-top: 1px solid var(--line);
+    background: #05070bd9;
+  }
+  #chart {
+    height: clamp(118px, 19svh, 210px);
+    margin-top: 2px;
+  }
+  .panel {
+    grid-area: 1/2/3/3;
+    position: relative;
+    padding: clamp(14px, 2.8svh, 40px) var(--g) clamp(10px, 2svh, 30px) clamp(24px, 2.6vw, 56px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.7svh, 22px);
+    min-height: 0;
+    background: linear-gradient(to right, #05070b00, #05070be6 7%, #05070b);
+  }
+  #understand .row,
+  #implications .row {
+    margin-top: auto;
+  }
+  #experience {
+    justify-content: center;
+  }
+  #experience .prompt {
+    min-height: 4.6em;
+    margin-top: -4px;
+  }
+  #experiment {
+    gap: clamp(0px, 0.6svh, 8px);
+  }
+  .toolbar {
+    grid-area: 3/1/4/3;
+    position: relative;
+  }
+  .toolbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--g));
+    background: var(--bg);
+    z-index: -1;
+  }
+  .toolbar {
+    isolation: isolate;
+  }
+  .focus #figure,
+  .focus #strip {
+    grid-column: 1/3;
+  }
+  .focus #strip {
+    margin-right: var(--g);
+  }
+}
+@media (min-width: 871px) and (max-width: 1150px) {
+  :root {
+    --g: 3vw;
+  }
+  #evidencetext,
+  .prompt {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+  #about,
+  .metrics {
+    gap: 8px;
+  }
+  .metrics strong {
+    font-size: 15px;
+  }
+  #trails {
+    font-size: 0;
+    gap: 0;
+  }
+  #export {
+    padding-left: 10px;
+    margin-left: 0;
+  }
+  #strip .micro span {
+    display: none;
+  }
+}
+
+/* Phone: figure and chart stay under the header while the words scroll beneath
+   them, and Next stays at the bottom of the screen. */
+@media (max-width: 870px) {
+  #guesses {
+    gap: 6px;
+  }
+  #guesses button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  :root {
+    --g: 4.6vw;
+  }
+  header {
+    height: 88px;
+    align-items: flex-start;
+  }
+  .brand {
+    height: 46px;
+    font-size: 20px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  #about {
+    font-size: 0;
+    gap: 0;
+  }
+  nav {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 44px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav button {
+    font-size: clamp(12px, 3.4vw, 15px);
+    padding: 0;
+  }
+  nav button[aria-pressed="true"]:after {
+    inset-inline: 0;
+  }
+  main {
+    --fig: clamp(200px, 31svh, 400px);
+    --strip: 130px;
+    display: flex;
+    flex-direction: column;
+  }
+  #view,
+  #figure {
+    order: 2;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    width: 100%;
+    height: var(--fig);
+    flex: none;
+  }
+  #figure {
+    margin-top: calc(-1 * var(--fig));
+  }
+  #view {
+    touch-action: pan-y;
+  }
+  #strip {
+    order: 3;
+    position: sticky;
+    top: var(--fig);
+    height: var(--strip);
+    flex: none;
+    z-index: 3;
+    background: var(--bg);
+    margin-inline: var(--g);
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  #strip .micro {
+    font-size: 10px;
+  }
+  #strip .micro span {
+    display: none;
+  }
+  #chart {
+    height: 104px;
+  }
+  .panel {
+    order: 4;
+    margin-inline: var(--g);
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #experience {
+    display: contents;
+  }
+  .title {
+    order: 1;
+    margin: 12px var(--g) 4px;
+  }
+  h1 {
+    font-size: clamp(31px, 10.4vw, 66px);
+    line-height: 1.05;
+    margin-top: 4px;
+  }
+  h1 em {
+    display: inline;
+  }
+  .sub {
+    margin-top: 5px;
+    font-size: clamp(15px, 4.2vw, 20px);
+  }
+  #caption {
+    order: 4;
+    margin: 10px var(--g) 0;
+    min-height: 4.4em;
+  }
+  .choose {
+    order: 5;
+    margin: 8px var(--g) 12px;
+  }
+  .lead h2 {
+    margin: 4px 0 6px;
+    font-size: 29px;
+  }
+  .body {
+    font-size: 16.5px;
+    line-height: 1.38;
+  }
+  summary {
+    min-height: 44px;
+    display: list-item;
+    line-height: 44px;
+  }
+  #sources {
+    font-size: 14px;
+    gap: 10px;
+  }
+  /* At least a screen tall, so Next sits at the same place in every step. */
+  #understand,
+  #implications {
+    min-height: calc(100svh - 88px - var(--fig) - var(--strip));
+  }
+  #understand .row,
+  #implications .row {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    justify-content: space-between;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    background: linear-gradient(#05070b00, var(--bg) 14px);
+  }
+  #answer {
+    min-height: 5.8em;
+  }
+  label {
+    min-height: 46px;
+  }
+  .toolbar {
+    order: 6;
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    padding-block: 10px max(14px, env(safe-area-inset-bottom));
+  }
+  .metrics {
+    grid-area: 2/1/3/3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+  }
+  .metrics span {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .metrics strong {
+    font-size: 14px;
+    min-width: 0;
+  }
+  #pause {
+    margin-right: 2px;
+  }
+  .transport button:not(#pause) {
+    padding: 0;
+  }
+  #trails {
+    display: none;
+  }
+  #export {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .time {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-left: 0;
+    max-width: 58px;
+    white-space: normal;
+  }
+  .time i {
+    display: block;
+  }
+  .time b {
+    font-size: 14px;
+    min-width: 0;
+  }
+}
+@media (max-width: 370px) {
+  #tools button {
+    font-size: 11.5px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .transport select {
+    width: 44px;
+    padding: 0;
+  }
+  .transport button:not(#pause),
+  .tools button {
+    min-width: 36px;
+    padding: 0;
+  }
+  .toolbar {
+    column-gap: 0;
+  }
+  .time {
+    font-size: 0;
+  }
+  .time b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 870px) and (max-height: 640px) {
+  #strip {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%2305070b%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e5bc6f%22%20stroke-width%3D%221.9%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2215.5%22%20ry%3D%226.6%22%20transform%3D%22rotate(-30%2020%2020)%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2215.5%22%20ry%3D%226.6%22%20transform%3D%22rotate(30%2020%2020)%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%226.6%22%20ry%3D%2215.5%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.6%22%20fill%3D%22%23e5bc6f%22%2F%3E%3C%2Fsvg%3E%0A" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070b" />
+    <meta name="apple-mobile-web-app-title" content="Small-World Networks" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.35">
+            <ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-30 20 20)" />
+            <ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(30 20 20)" />
+            <ellipse cx="20" cy="20" rx="8" ry="18" />
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="currentColor" />
+        </svg>
+        Visual Stories
+      </div>
+      <nav aria-label="Mode">
+        <button data-mode="experience">Experience</button>
+        <button data-mode="understand">Understand</button>
+        <button data-mode="experiment">Experiment</button>
+        <button data-mode="implications">Implications</button>
+      </nav>
+      <button id="about" aria-label="Field notes" data-icon="info">Field notes</button>
+    </header>
+    <main>
+      <canvas id="view" tabindex="0" role="img" aria-label="People standing in groups, joined by links." aria-describedby="description"></canvas>
+      <div id="figure">
+        <p id="taphint"><i></i><span>Tap two people</span></p>
+      </div>
+      <section id="strip" aria-label="Chart">
+        <p class="micro"><b id="charttitle"></b> <span id="charthint"></span></p>
+        <canvas id="chart" role="img" aria-label="Chart of the counts under the figure" aria-describedby="description"></canvas>
+      </section>
+      <section id="experience" class="panel" data-panel="experience" aria-label="Experience">
+        <div class="title">
+          <p class="kicker">No. 007 <i></i> Networks</p>
+          <h1>Small-World <em>Networks</em></h1>
+          <p class="sub">How a few links connect strangers</p>
+        </div>
+        <div class="choose">
+          <p class="micro" id="choose">Choose a town</p>
+          <div id="samples" role="group" aria-labelledby="choose"></div>
+          <h2 id="scene"></h2>
+          <p id="scenenote"></p>
+        </div>
+        <p id="caption" class="prompt" aria-live="polite"></p>
+      </section>
+      <section id="understand" class="panel" data-panel="understand" hidden aria-label="Understand">
+        <div class="lead" aria-live="polite">
+          <p class="kicker" id="chapter"></p>
+          <h2 id="storytitle"></h2>
+          <p id="storypoint" class="point"></p>
+          <p id="storytext" class="body"></p>
+        </div>
+        <div id="predict" role="group" aria-labelledby="ask">
+          <p id="ask"></p>
+          <div id="guesses"></div>
+          <p id="answer" role="status"></p>
+        </div>
+        <div id="actions" role="group" aria-label="Cut a link"></div>
+        <p id="prompt" class="prompt" aria-live="polite"></p>
+        <div class="row">
+          <button id="prev" data-icon="left" aria-label="Previous chapter"></button>
+          <button id="next" class="primary"></button>
+        </div>
+      </section>
+      <section id="implications" class="panel" data-panel="implications" hidden aria-label="Implications">
+        <div class="lead" aria-live="polite">
+          <p class="kicker" id="part"></p>
+          <h2 id="parttitle"></h2>
+          <p id="partpoint" class="point"></p>
+          <p id="parttext" class="body"></p>
+        </div>
+        <details id="evidence">
+          <summary id="evidencelabel"></summary>
+          <p id="evidencetext"></p>
+          <p id="sources"></p>
+        </details>
+        <p id="partprompt" class="prompt"></p>
+        <div class="row">
+          <button id="pprev" data-icon="left" aria-label="Previous part"></button>
+          <button id="pnext" class="primary"></button>
+        </div>
+      </section>
+      <section id="experiment" class="panel" data-panel="experiment" hidden aria-label="Experiment">
+        <div class="head">
+          <h2>Experiment</h2>
+          <button id="canonical" data-icon="reset">Usual settings</button>
+        </div>
+        <p class="micro" id="toolname">Tapping the figure will</p>
+        <div id="tools" role="group" aria-labelledby="toolname">
+          <button data-tool="pick" aria-pressed="true">Send a message</button>
+          <button data-tool="add" aria-pressed="false">Add a link</button>
+          <button data-tool="cut" aria-pressed="false">Cut a link</button>
+        </div>
+        <label><span>Long links</span><input id="long" type="range" min="0" max="60" step="1" /><output id="long-out" for="long"></output></label>
+        <label><span>Groups</span><input id="groups" type="range" min="8" max="30" step="1" /><output id="groups-out" for="groups"></output></label>
+        <label><span>Friends inside a group</span><input id="share" type="range" min="40" max="100" step="5" /><output id="share-out" for="share"></output></label>
+        <label>People pass it on after hearing from
+          <select id="need"><option value="1">One friend</option><option value="2">Two friends</option></select>
+        </label>
+        <div class="pairs">
+          <button id="cutweak">Cut 10 with fewest shared friends</button>
+          <button id="cutstrong">Cut 10 with most shared friends</button>
+          <button id="another">Another town</button>
+        </div>
+        <p id="verdict" role="status"></p>
+      </section>
+      <div class="toolbar">
+        <div class="transport">
+          <button id="pause" class="primary"></button>
+          <button id="step" data-icon="step" aria-label="Step forward one"></button>
+          <button id="reset" data-icon="reset" aria-label="Start this scene again"></button>
+          <select id="rate" aria-label="Playback speed">
+            <option value=".25">¼×</option>
+            <option value=".5">½×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <span class="time"><i id="clockname">Handshake</i> <b id="clock"></b></span>
+        </div>
+        <div class="metrics">
+          <div><span></span><strong></strong></div>
+          <div><span></span><strong></strong></div>
+          <div><span></span><strong></strong></div>
+          <div><span></span><strong></strong></div>
+        </div>
+        <div class="tools">
+          <button id="trails" data-icon="trails" aria-pressed="true">Trails</button>
+          <button id="export" data-icon="download" aria-label="Download PNG"></button>
+          <button id="expand" data-icon="expand" aria-label="Focus on the figure" aria-pressed="false"></button>
+        </div>
+      </div>
+      <span id="description" class="sr"></span>
+    </main>
+    <dialog id="notes" aria-labelledby="noteTitle">
+      <form method="dialog"><button data-icon="close" aria-label="Close field notes" autofocus></button></form>
+      <p class="kicker">Visual Stories · No. 007</p>
+      <h2 id="noteTitle">Field notes</h2>
+      <article>
+        <h3>The town</h3>
+        <p>
+          180 invented people in 20 groups of nine. Any two people in a group are friends with a chance of 70 percent. Each
+          group has one link to the next, round a ring. That makes 519 links. A long link joins two people whose groups are
+          neither the same nor neighbours, and every such pair is equally likely. The picture is a map of who is linked to
+          whom. Where people stand has no effect on the counting.
+        </p>
+        <h3>Counting distance</h3>
+        <p>
+          A handshake is one friendship crossed. The distance between two people is the fewest handshakes on any chain that
+          joins them, found by an exact search. The average takes in all 16,110 pairs. When the network is in pieces, it
+          takes in only the pairs that still have a chain, and the page says how many have none.
+        </p>
+        <h3>Friends who are friends</h3>
+        <p>
+          For each person, take every pair of their friends and count the share who are friends with each other. The figure is
+          the average over everyone. Watts and Strogatz call it the clustering coefficient, C.
+        </p>
+        <h3>The formal version</h3>
+        <p>
+          L is the average shortest path over all pairs and C is the clustering coefficient. A small world has L close to that
+          of a random network with the same number of people and links, and C far above it. With twenty long links this town
+          has L = 5.37 and C = 0.60. The same number of links at random gives L = 3.16 and C = 0.03. In a ring with links to
+          the next group only, L grows in proportion to the number of groups. With a fixed share of long links it grows with
+          the logarithm (<a href="https://arxiv.org/abs/cond-mat/9903357" target="_blank" rel="noopener noreferrer">Newman and Watts, 1999</a>).
+        </p>
+        <h3>The 96 million</h3>
+        <p>
+          In towns of 40 and 120 groups with no long links, each added group adds 0.543 handshakes to the average. Carried on to
+          1.59 billion people in groups of nine, that is about 96 million. It is an estimate for an imaginary world, given for scale.
+        </p>
+        <h3>Weak ties and shared friends</h3>
+        <p>
+          Granovetter’s strength of a tie combines time, emotion, intimacy and favours. This page has no such measure. It uses
+          shared friends, which the phone study finds goes together with time spent talking. For the cutting test, links are
+          ordered by shared friends divided by all friends of the pair, as in that study. Ties in that order are broken by a fixed shuffle.
+        </p>
+        <h3>The karate club</h3>
+        <p>
+          Zachary’s 34 members and 78 friendships, from <a href="http://www-personal.umich.edu/~mejn/netdata/" target="_blank" rel="noopener noreferrer">Mark Newman’s data page</a>.
+          The page finds the busiest link, cuts it, and counts again, as Girvan and Newman do. The people’s places in the
+          picture come from a drawing rule that pulls friends together.
+        </p>
+        <h3>Why friends of friends become friends</h3>
+        <p>
+          The university study in chapter 2 is <a href="https://doi.org/10.1126/science.1116869" target="_blank" rel="noopener noreferrer">Kossinets and Watts, 2006</a>.
+          The folder study in chapter 1 is <a href="https://doi.org/10.2307/2786545" target="_blank" rel="noopener noreferrer">Travers and Milgram, 1969</a>.
+        </p>
+        <h3>Repeating a run</h3>
+        <p>
+          The chance choices come from a fixed seed, so the same scene gives the same town and the same numbers in every
+          browser. Another town, in Experiment, moves to the next seed. Over 200 seeds, five long links cut the average from
+          about 11.9 to about 7.7.
+        </p>
+      </article>
+    </dialog>
+    <script>"use strict";
+// The model. People stand in tight groups placed round a ring; each group has one
+// link to the next. Long links are added between far groups. Everything the page
+// shows is counted from this list of links. No drawing here and no dependencies.
+(function (root, make) {
+  const api = make();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.Network = api;
+})(typeof self === "undefined" ? this : self, function () {
+  // Seeded random numbers (mulberry32): the same seed gives the same network everywhere.
+  function rng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  class Net {
+    // group[i] is the group of person i. links are { a, b, kind }.
+    constructor(n, group) {
+      this.n = n;
+      this.group = group;
+      this.groups = Math.max(...group) + 1;
+      this.links = [];
+      this.near = Array.from({ length: n }, () => new Map()); // friend -> link
+    }
+    link(a, b) {
+      return this.near[a].get(b);
+    }
+    add(a, b, kind) {
+      if (a === b || this.link(a, b)) return null;
+      const l = { a, b, kind };
+      this.links.push(l);
+      this.near[a].set(b, l);
+      this.near[b].set(a, l);
+      return l;
+    }
+    cut(l) {
+      this.links.splice(this.links.indexOf(l), 1);
+      this.near[l.a].delete(l.b);
+      this.near[l.b].delete(l.a);
+    }
+    copy() {
+      const c = new Net(this.n, this.group);
+      Object.assign(c, { size: this.size, ring: this.ring, seed: this.seed });
+      for (const l of this.links) c.add(l.a, l.b, l.kind);
+      return c;
+    }
+    // Handshakes from one person to everyone else; -1 where no chain exists.
+    from(start) {
+      const d = new Int32Array(this.n).fill(-1), queue = [start];
+      d[start] = 0;
+      for (let i = 0; i < queue.length; i++)
+        for (const f of this.near[queue[i]].keys())
+          if (d[f] < 0) (d[f] = d[queue[i]] + 1), queue.push(f);
+      return d;
+    }
+    // One shortest chain, as a list of people, or null.
+    chain(a, b) {
+      const d = this.from(b);
+      if (d[a] < 0) return null;
+      const out = [a];
+      while (out[out.length - 1] !== b) {
+        const p = out[out.length - 1];
+        out.push(Math.min(...[...this.near[p].keys()].filter((f) => d[f] === d[p] - 1)));
+      }
+      return out;
+    }
+    // Average over every pair with a chain between them, the longest, and the pairs with none.
+    distances() {
+      let sum = 0, pairs = 0, far = 0, lost = 0;
+      for (let i = 0; i < this.n; i++) {
+        const d = this.from(i);
+        for (let j = i + 1; j < this.n; j++) d[j] < 0 ? lost++ : ((sum += d[j]), pairs++, d[j] > far && (far = d[j]));
+      }
+      return { average: pairs ? sum / pairs : 0, far, lost, pairs };
+    }
+    // Of all pairs of friends a person has, the share who are friends too, averaged
+    // over people with two friends or more (Watts and Strogatz's C).
+    clustering() {
+      let sum = 0, count = 0;
+      for (const m of this.near) {
+        const f = [...m.keys()], k = f.length;
+        if (k < 2) continue;
+        let t = 0;
+        for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) if (this.near[f[i]].has(f[j])) t++;
+        sum += (2 * t) / (k * (k - 1));
+        count++;
+      }
+      return count ? sum / count : 0;
+    }
+    // Separate pieces, largest first; piece[i] is the piece person i is in.
+    pieces() {
+      const seen = new Int32Array(this.n).fill(-1), sizes = [];
+      for (let i = 0; i < this.n; i++) {
+        if (seen[i] >= 0) continue;
+        const d = this.from(i);
+        let size = 0;
+        for (let j = 0; j < this.n; j++) if (d[j] >= 0) (seen[j] = sizes.length), size++;
+        sizes.push(size);
+      }
+      const order = sizes.map((_, i) => i).sort((a, b) => sizes[b] - sizes[a]), rank = [];
+      order.forEach((p, i) => (rank[p] = i));
+      return { sizes: order.map((p) => sizes[p]), piece: Array.from(seen, (p) => rank[p]) };
+    }
+    shared(l) {
+      let c = 0;
+      for (const f of this.near[l.a].keys()) if (f !== l.b && this.near[l.b].has(f)) c++;
+      return c;
+    }
+    // Shared friends over all friends of the pair, leaving the pair out (Onnela's overlap).
+    overlap(l) {
+      const c = this.shared(l), all = this.near[l.a].size - 1 + this.near[l.b].size - 1 - c;
+      return all ? c / all : 0;
+    }
+    // How many shortest chains use each link (Girvan and Newman's edge betweenness,
+    // by Brandes's method). A pair with several shortest chains is split between them.
+    traffic() {
+      const load = new Map(this.links.map((l) => [l, 0]));
+      for (let s = 0; s < this.n; s++) {
+        const d = new Int32Array(this.n).fill(-1), ways = new Float64Array(this.n), owed = new Float64Array(this.n), order = [s];
+        d[s] = 0;
+        ways[s] = 1;
+        for (let i = 0; i < order.length; i++) {
+          const v = order[i];
+          for (const w of this.near[v].keys()) {
+            if (d[w] < 0) (d[w] = d[v] + 1), order.push(w);
+            if (d[w] === d[v] + 1) ways[w] += ways[v];
+          }
+        }
+        for (let i = order.length - 1; i > 0; i--) {
+          const w = order[i];
+          for (const [v, l] of this.near[w])
+            if (d[v] === d[w] - 1) {
+              const c = (ways[v] / ways[w]) * (1 + owed[w]);
+              load.set(l, load.get(l) + c / 2);
+              owed[v] += c;
+            }
+        }
+      }
+      return load;
+    }
+  }
+
+  // `joins` is how many links tie each group to the next.
+  const DEFAULTS = { groups: 20, size: 9, share: 0.7, joins: 1, seed: 8 };
+  // Tight groups on a ring, one link from each to the next, no long links.
+  function town(options) {
+    const { groups, size, share, joins, seed } = { ...DEFAULTS, ...options };
+    const r = rng(seed), n = groups * size, pick = (g) => g * size + Math.floor(r() * size);
+    const net = new Net(n, Array.from({ length: n }, (_, i) => Math.floor(i / size)));
+    Object.assign(net, { size, ring: groups, seed });
+    for (let g = 0; g < groups; g++) {
+      for (let i = 0; i < size; i++) for (let j = i + 1; j < size; j++) if (r() < share) net.add(g * size + i, g * size + j, "group");
+      // Nobody is left out: join any stray to the group's first member's piece.
+      for (let i = 1; i < size; i++) if (net.from(g * size)[g * size + i] < 0) net.add(g * size + i, g * size + Math.floor(r() * i), "group");
+    }
+    for (let g = 0; g < groups; g++)
+      for (let k = 0, tries = 0; k < joins && tries < 500; tries++) if (net.add(pick(g), pick((g + 1) % groups), "next")) k++;
+    return net;
+  }
+  const apart = (net, a, b) => {
+    const d = Math.abs(net.group[a] - net.group[b]);
+    return Math.min(d, net.ring - d);
+  };
+  // Long links, in a fixed order for a seed: any two people whose groups are not
+  // the same and not neighbours, every such pair equally likely.
+  function longLinks(net, count, seed = DEFAULTS.seed) {
+    const r = rng(seed * 7919 + 13), out = [], used = new Set();
+    for (let tries = 0; out.length < count && tries < count * 200 + 200; tries++) {
+      const a = Math.floor(r() * net.n), b = Math.floor(r() * net.n), key = Math.min(a, b) + "-" + Math.max(a, b);
+      if (apart(net, a, b) < 2 || used.has(key) || net.link(a, b)) continue;
+      used.add(key);
+      out.push([a, b]);
+    }
+    return out;
+  }
+  // The comparison: the same people and the same number of links, dealt at random.
+  function mixed(net, seed = DEFAULTS.seed) {
+    const r = rng(seed * 104729 + 5), out = new Net(net.n, net.group);
+    Object.assign(out, { size: net.size, ring: net.ring, seed: net.seed });
+    while (out.links.length < net.links.length) out.add(Math.floor(r() * net.n), Math.floor(r() * net.n), "random");
+    return out;
+  }
+  // Passing something on, one round per handshake. `need` is how many friends a
+  // person must hear it from first. Returns the round each person is reached, or -1.
+  function spread(net, starts, need = 1, rounds = Infinity) {
+    const when = new Int32Array(net.n).fill(-1);
+    for (const s of starts) when[s] = 0;
+    for (let t = 1; t <= rounds; t++) {
+      const fresh = [];
+      for (let i = 0; i < net.n; i++) {
+        if (when[i] >= 0) continue;
+        let heard = 0;
+        for (const f of net.near[i].keys()) if (when[f] >= 0) heard++;
+        if (heard >= need) fresh.push(i);
+      }
+      if (!fresh.length) break;
+      for (const i of fresh) when[i] = t;
+    }
+    return when;
+  }
+  // Links in cutting order by overlap. Ties are broken by a seeded shuffle.
+  function byOverlap(net, weakestFirst = true, seed = DEFAULTS.seed) {
+    const r = rng(seed * 31 + 3), rows = net.links.map((l) => ({ l, o: net.overlap(l), k: r() }));
+    rows.sort((x, y) => (weakestFirst ? x.o - y.o : y.o - x.o) || x.k - y.k);
+    return rows.map((x) => x.l);
+  }
+
+  // Zachary's karate club, 1977: 34 members and their 78 friendships outside the
+  // club, as published by Newman (karate.gml). Member 1 is the instructor and 34 the
+  // administrator.
+  const KARATE =
+    "2-1 3-1 3-2 4-1 4-2 4-3 5-1 6-1 7-1 7-5 7-6 8-1 8-2 8-3 8-4 9-1 9-3 10-3 11-1 11-5 11-6 12-1 13-1 13-4 14-1 14-2 14-3 14-4 17-6 17-7 18-1 18-2 20-1 20-2 22-1 22-2 26-24 26-25 28-3 28-24 28-25 29-3 30-24 30-27 31-2 31-9 32-1 32-25 32-26 32-29 33-3 33-9 33-15 33-16 33-19 33-21 33-23 33-24 33-30 33-31 33-32 34-9 34-10 34-14 34-15 34-16 34-19 34-20 34-21 34-23 34-24 34-27 34-28 34-29 34-30 34-31 34-32 34-33";
+  function karate() {
+    const net = new Net(34, new Array(34).fill(0));
+    for (const pair of KARATE.split(" ")) {
+      const [a, b] = pair.split("-").map((v) => v - 1);
+      net.add(a, b, "real");
+    }
+    return net;
+  }
+  // Cut the busiest link, count the traffic again, repeat until the network splits
+  // (Girvan and Newman, 2002). Returns the links in the order they were cut.
+  function untilSplit(net) {
+    const c = net.copy(), before = c.pieces().sizes.length, out = [];
+    while (c.links.length && c.pieces().sizes.length === before) {
+      let top = null, most = -1;
+      for (const [l, v] of c.traffic()) if (v > most + 1e-9) (most = v), (top = l);
+      out.push([top.a, top.b]);
+      c.cut(top);
+    }
+    return { cuts: out, piece: c.pieces().piece, sizes: c.pieces().sizes };
+  }
+
+  return { Net, rng, town, longLinks, mixed, spread, byOverlap, karate, untilSplit, apart, DEFAULTS };
+});
+</script>
+    <script>"use strict";
+// Runs: a network plus something happening to it, one round or one cut at a time.
+// The page draws a run at time t and reads its counts from here.
+(function (root, make) {
+  const node = typeof module === "object" && module.exports;
+  const api = make(node ? require("./network.js") : root.Network);
+  if (node) module.exports = api;
+  else root.Runs = api;
+})(typeof self === "undefined" ? this : self, function (Network) {
+  // The two people farthest apart in the town with no long links.
+  const FAR = [21, 122];
+  const CUTS = 40;
+
+  // Builds the network a scene names. Every town scene is the same town.
+  function build(scene) {
+    if (scene.club) return Network.karate();
+    const net = Network.town(scene.town);
+    if (scene.mixed) return Network.mixed(net);
+    for (const [a, b] of Network.longLinks(net, scene.long || 0, net.seed)) net.add(a, b, "long");
+    return net;
+  }
+
+  // A message passed on, one round per handshake.
+  class Pass {
+    constructor(net, a, b, need = 1) {
+      Object.assign(this, { net, a, b, need });
+      this.recount();
+    }
+    recount() {
+      const { net, a, b, need } = this;
+      this.starts = need === 1 ? [a] : circle(net, a);
+      this.when = Network.spread(net, this.starts, need);
+      this.last = Math.max(...this.when);
+      this.chain = b === null ? null : net.chain(a, b);
+      this.apart = b === null ? null : this.chain ? this.chain.length - 1 : -1;
+      const d = net.distances();
+      this.average = d.average;
+      this.far = d.far;
+      this.lost = d.lost;
+      this.closed = net.clustering();
+      this.largest = net.pieces().sizes[0];
+      this.limit = Math.max(1, this.last);
+      this.reach = Array.from({ length: this.last + 1 }, (_, t) => this.when.filter((w) => w >= 0 && w <= t).length);
+    }
+    reached(t) {
+      return this.reach[Math.min(this.last, Math.floor(t + 1e-6))];
+    }
+  }
+  // The first people to take something up when it needs two friends: one person and
+  // up to three friends in the same group.
+  function circle(net, a) {
+    return [a, ...[...net.near[a].keys()].filter((f) => net.group[f] === net.group[a]).sort((x, y) => x - y)].slice(0, 4);
+  }
+
+  // Long links added one at a time, with the average and the closed share after each.
+  class Grow {
+    constructor(count, town) {
+      this.net = Network.town(town);
+      this.queue = Network.longLinks(this.net, count, this.net.seed);
+      this.limit = count;
+      this.done = 0;
+    }
+    to(t) {
+      while (this.done < Math.min(this.limit, Math.floor(t + 1e-6))) this.net.add(...this.queue[this.done++], "long");
+    }
+  }
+
+  // Links cut one at a time in a fixed order.
+  class Cut {
+    constructor(net, order) {
+      this.net = net.copy();
+      this.order = order.map((l) => (Array.isArray(l) ? l : [l.a, l.b]));
+      this.limit = this.order.length;
+      this.done = 0;
+      const c = net.copy();
+      this.sizes = [c.pieces().sizes];
+      for (const [a, b] of this.order) c.cut(c.link(a, b)), this.sizes.push(c.pieces().sizes);
+      this.pieces = net.pieces();
+    }
+    to(t) {
+      const before = this.done;
+      while (this.done < Math.min(this.limit, Math.floor(t + 1e-6))) this.net.cut(this.net.link(...this.order[this.done++]));
+      if (this.done !== before) this.pieces = this.net.pieces();
+    }
+  }
+  const orders = (count = CUTS) => [true, false].map((weakest) => {
+    const net = build({ long: 20 });
+    return new Cut(net, Network.byOverlap(net, weakest, net.seed).slice(0, count));
+  });
+  // Zachary's club, the busiest link cut each time, with the load each carried.
+  function split() {
+    const net = Network.karate(), { cuts, piece } = Network.untilSplit(net), run = new Cut(net, cuts), c = net.copy();
+    run.load = cuts.map(([a, b]) => {
+      const all = c.traffic(), l = c.link(a, b), v = all.get(l);
+      c.cut(l);
+      return v;
+    });
+    run.piece = piece;
+    return run;
+  }
+  // Two towns with the same number of links and the same rule: join in after two friends have.
+  const WIDE = 8;
+  function habits() {
+    const wide = Network.town({ joins: WIDE }), far = Network.town();
+    for (const l of Network.longLinks(far, wide.links.length - far.links.length, far.seed)) far.add(...l, "long");
+    return [wide, far].map((net) => new Pass(net, 0, null, 2));
+  }
+
+  // The two curves of the main chart: average distance and closed share against the
+  // number of long links, each as a share of the town with none.
+  const curves = new Map();
+  function collapse(town = {}, count = 40) {
+    const key = JSON.stringify(town) + count;
+    if (!curves.has(key)) {
+      const net = Network.town(town), links = Network.longLinks(net, count, net.seed), average = [net.distances().average], closed = [net.clustering()];
+      for (const l of links) net.add(...l, "long"), average.push(net.distances().average), closed.push(net.clustering());
+      if (curves.size > 40) curves.clear();
+      curves.set(key, { average, closed });
+    }
+    return curves.get(key);
+  }
+  // How far apart people would be in a ring of groups with neighbour links only, for
+  // any population: the average grows by a fixed amount for each group added.
+  function slope() {
+    const at = (groups) => [1, 2, 3, 4, 5, 6].reduce((s, seed) => s + Network.town({ groups, seed }).distances().average, 0) / 6;
+    return (at(120) - at(40)) / 80;
+  }
+  const PER_GROUP = 0.543; // slope(), checked in test/network.test.js
+  const neighboursOnly = (people) => (people / 9) * PER_GROUP;
+  return { FAR, CUTS, WIDE, build, Pass, Grow, Cut, orders, split, habits, collapse, slope, neighboursOnly, circle };
+});
+</script>
+    <script>"use strict";
+// The story's words and scenes: five openings, eight Understand chapters and eight
+// Implications parts. Sources: research/DOSSIER.md. Every figure is in
+// fact-ledger.csv. House rules for this file: no em or en dashes, `point` states the
+// implication and is drawn to stand out, and explanations are in the present tense.
+(function (root, make) {
+  const api = make();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else Object.assign(root, api);
+})(typeof self === "undefined" ? this : self, function () {
+  // `long` is the number of long links, `pace` the rounds (or cuts) per second at 1x,
+  // `chart` what the strip under the figure plots.
+  const scenes = {
+    near: { name: "Only neighbours", note: "No long links", long: 0, pace: 1.8, chart: "reach" },
+    five: { name: "Five long links", note: "1 percent more links", long: 5, pace: 1.4, chart: "reach" },
+    twenty: { name: "Twenty long links", note: "4 percent more links", long: 20, pace: 1.2, chart: "reach" },
+    mixed: { name: "Every link at random", note: "Same number of links, no groups", mixed: true, pace: 0.9, chart: "reach" },
+    club: { name: "A real karate club", note: "34 people, 78 friendships", club: true, pace: 0.9, chart: "reach" },
+    group: { name: "One group", long: 0, focus: 5, ends: [46, 52], lit: true, pace: 1, chart: "shared" },
+    adding: { name: "Adding five", long: 5, grow: true, pace: 1, chart: "collapse" },
+    growing: { name: "Adding twenty", long: 20, grow: true, pace: 2.2, chart: "collapse" },
+    weak: { name: "The long links", long: 20, show: "long", lit: true, pace: 1, chart: "shared" },
+    cutting: { name: "Cut one", long: 5, lit: true, tap: "cut", pace: 1.4, chart: "collapse" },
+    orders: { name: "Two orders of cutting", long: 20, world: "orders", pace: 6, chart: "cut" },
+    ruler: { name: "The size of the shortcut", long: 20, pace: 1.2, chart: "ruler" },
+    invented: { name: "The invented town", long: 20, pace: 1.2, chart: "collapse" },
+    facebook: { name: "Facebook", world: "facebook", pace: 1, chart: "ruler" },
+    three: { name: "Three real networks", world: "three", pace: 4, chart: "closed" },
+    split: { name: "The club splits", club: true, split: true, pace: 1, chart: "busy" },
+    jobs: { name: "Job contacts", world: "jobs", pace: 14, chart: "jobs" },
+    habits: { name: "News and habits", world: "habits", pace: 1.6, chart: "habits" },
+    custom: { name: "Custom" },
+  };
+  const opening = ["near", "five", "twenty", "mixed", "club"];
+  const captions = {
+    near: {
+      point: "With only neighbours to ask, the far side of town is 25 handshakes away.",
+      text: "180 people stand in 20 tight groups, each with one link to the next. The four colours only name the parts of town. Tap any two people to try another pair.",
+    },
+    five: {
+      point: "Five new links bring A and B from 25 handshakes to 11.",
+      text: "The town is the same, with five long links added across the middle. Tap any two people to see their chain.",
+    },
+    twenty: {
+      point: "Strangers come close while the groups stay tight.",
+      text: "With twenty long links, A to B takes 8. Of all the pairs of friends a person has, 60 percent are friends too. Tap any two people.",
+    },
+    mixed: {
+      point: "Links dealt out by chance bring everyone close and destroy the groups.",
+      text: "The people and the number of links are the same. Friends of a friend are rarely friends here, unlike in real life.",
+    },
+    club: {
+      point: "A real network shows both signs: tight groups and short chains.",
+      text: "This is a university karate club in the 1970s, recorded by Wayne Zachary. A is the instructor and B is the club’s administrator. Tap any two members.",
+    },
+  };
+
+  const lessons = [
+    {
+      key: "near",
+      title: "Count in handshakes",
+      point: "The distance between two strangers is the number of friendships a message must cross.",
+      text: "Each friendship crossed is one handshake. Stanley Milgram’s experiment from the 1960s asks people to pass a folder towards a stranger through people they know. Of 217 folders that set off, 64 arrive, through 5.2 people on average. The lost ones leave the true number unknown. This town loses no messages, so we can count.",
+      prompt: "Watch the message leave A. Every round, each person who has it tells all their friends.",
+    },
+    {
+      key: "group",
+      title: "Friends of a friend are already friends",
+      point: "A message inside a tight group keeps reaching people who already have it.",
+      text: "Two people with a friend in common tend to meet, so friendships close into triangles. In a study of 43,553 people at one university, the more friends two people share, the likelier they are to connect. That keeps groups tight, and it keeps news going round in circles.",
+      prompt: "Look at the lit group. Most links there join two people who share other friends.",
+    },
+    {
+      key: "adding",
+      title: "Add five links",
+      text: "The town has 519 links, and an average pair is 12.2 handshakes apart. Now we add five more, each between two people picked by chance from far apart groups. That is 1 percent more links.",
+      ask: "How much closer does an average pair get?",
+      options: ["Hardly at all", "About a third", "More than half"],
+      donePoint: "A few far links bring a whole town closer.",
+      done: "The average falls from 12.2 to 7.8, a little over a third, for 1 percent more links.",
+      prompt: "Make a guess first. Then watch the brass line on the chart.",
+    },
+    {
+      key: "growing",
+      title: "Distance falls first",
+      point: "The first few long links do most of the work, and the groups stay tight.",
+      text: "One long link shortens the way for the two people who hold it, for their whole groups and for the groups next door. Twenty of them cut the average from 12.2 to 5.4. Of all pairs of friends a person has, 60 percent are still friends too, down from 64. Watts and Strogatz named this mix a small world in 1998.",
+      prompt: "Compare the two lines on the chart. Brass is distance and blue is how tight the groups are.",
+    },
+    {
+      key: "weak",
+      title: "The long links are the weak ties",
+      point: "The people you know a little are your links to other groups.",
+      text: "Take the two ends of a long link and look for a friend they share. In this town there is none, for any of the twenty. A close friendship rarely stays like that, because close friends meet each other’s friends. So a link that bridges groups is nearly always a weak tie. The sociologist Mark Granovetter drew that conclusion in 1973.",
+      prompt: "Bright links are the long ones. They are 4 percent of all links. Of all the steps in all the shortest chains, 20 percent cross one.",
+    },
+    {
+      key: "cutting",
+      title: "Cut one yourself",
+      point: "Losing a long link costs far more than losing a link inside a group.",
+      text: "The town is back to five long links. Cut a link inside a group and the message goes round through another friend. Cut a long one and there is no friend to go round through. On average, losing a long link here adds 0.45 handshakes to every pair. Losing a link inside a group adds 0.005.",
+      actions: [["Cut one inside a group", "group"], ["Cut a long one", "long"], ["Put them back", "back"]],
+      prompt: "Tap a link on the figure, or use the buttons, and watch the average.",
+    },
+    {
+      key: "orders",
+      title: "What holds the town together",
+      text: "This town has twenty long links, and we cut forty links from two copies of it. One copy loses the links whose ends share the fewest friends first. The other loses the links whose ends share the most first.",
+      ask: "Which town falls apart?",
+      options: ["Fewest shared first", "Most shared first"],
+      donePoint: "The links between groups hold the town together.",
+      done: "Cutting the fewest shared first leaves 16 pieces, the largest with 27 of 180 people. The other town stays in one piece.",
+      prompt: "Make a guess first. Then watch the two towns side by side.",
+    },
+    {
+      key: "ruler",
+      title: "How big the shortcut is",
+      point: "Links between far groups turn 96 million handshakes into fewer than five.",
+      text: "Stretch the town with no long links to 1.59 billion people, the number active on Facebook in early 2016. By the same arithmetic an average pair is about 96 million handshakes apart. Facebook’s researchers estimate the real figure from its friendships: 4.57.",
+      prompt: "On the chart, each mark is ten times the one before it.",
+    },
+  ];
+
+  const parts = [
+    {
+      key: "invented",
+      title: "What you are watching",
+      point: "The town is invented, so you can see what each rule does.",
+      text: "It has 180 people in groups of nine, friends inside a group with a 70 percent chance, one link to the next group, and long links dealt by chance.",
+      label: "What is real here",
+      evidence: "The counting is exact: every distance is the shortest chain in the links you see. The town is a model in the spirit of Watts and Strogatz, using long links that are added, as in Newman and Watts’s 1999 paper. It does not stand for any real place.",
+      prompt: "The next parts compare the town with things people have measured.",
+      sources: [["Watts and Strogatz, 1998", "https://doi.org/10.1038/30918"], ["Newman and Watts, 1999", "https://arxiv.org/abs/cond-mat/9903357"]],
+    },
+    {
+      key: "facebook",
+      title: "1.59 billion people",
+      point: "A network can double in size and still bring its people closer.",
+      text: "In 2011 Facebook has 721 million users, and researchers estimate that 3.74 people stand between any two of them. By February 2016 it has 1.59 billion, with 3.57 people between.",
+      label: "How they know, and what it leaves out",
+      evidence: "The numbers are statistical estimates, because counting every pair is too slow. They cover people active on Facebook, a part of everyone alive. A Facebook friend can be closer or more distant than someone you would greet in the street. With 3.57 people between, a chain has 4.57 handshakes.",
+      prompt: "Each figure is one person in the average chain. The last one is drawn in part, because an average need not be whole.",
+      sources: [["Facebook Research, 2016", "https://research.facebook.com/blog/2016/2/three-and-a-half-degrees-of-separation/"]],
+    },
+    {
+      key: "three",
+      title: "Actors, power lines and a worm",
+      point: "Very different networks share short chains and tight groups.",
+      text: "Watts and Strogatz measure film actors who appear together, the power grid of the western United States, and the nerve cells of a tiny worm. Each is nearly as short to cross as a random network of the same size, and far more tightly grouped.",
+      label: "Read the grid with care",
+      evidence: "The power grid is the weakest case. Its average distance is 18.7, against 12.4 for a random network. Power lines cost money by the kilometre, so long ones are rare. The actors number 225,226 and are 3.65 apart on average.",
+      prompt: "Bright steps are the real network. Grey steps are the random one with the same number of links.",
+      sources: [["Watts and Strogatz, 1998, table 1", "https://doi.org/10.1038/30918"]],
+    },
+    {
+      key: "split",
+      title: "The club that split",
+      point: "The busiest links can show where a group will split.",
+      text: "The karate club breaks in two after a quarrel between its instructor and its administrator. Cut the busiest link, the one most shortest chains cross, and count again. After eleven cuts the network falls into two halves. They match the sides people really take, with one member of 34 misplaced.",
+      label: "What the method shows",
+      evidence: "Michelle Girvan and Mark Newman published this test in 2002. It uses only who is friends with whom outside the club. The misplaced person is member 3, who has friends on both sides. One small club fits well, which does not prove that every group breaks along its bridges.",
+      prompt: "Watch the brass link. It is the one about to be cut.",
+      sources: [["Girvan and Newman, 2002", "https://arxiv.org/abs/cond-mat/0112110"], ["Zachary, 1977", "https://doi.org/10.1086/jar.33.4.3629752"]],
+    },
+    {
+      key: "orders",
+      free: true,
+      title: "Millions of phone calls",
+      point: "The ties with the least talk hold a phone network together.",
+      text: "A 2007 study runs the same cutting test on 18 weeks of mobile phone calls between millions of people. Cut the ties with the least talk first and the network suddenly falls apart. Cut the ties with the most talk first and it only shrinks.",
+      label: "What the study measures",
+      evidence: "Jukka-Pekka Onnela and colleagues use records covering about 20 percent of one country’s population. They also find that two people who talk more share more friends, as Granovetter expects. The two towns shown here are the invented ones. The phone records are not public.",
+      prompt: "Left: fewest shared friends cut first. Right: most shared cut first.",
+      sources: [["Onnela and others, 2007", "https://doi.org/10.1073/pnas.0610245104"]],
+    },
+    {
+      key: "jobs",
+      title: "Who tells you about a job",
+      point: "Job news usually comes from someone you do not see often.",
+      text: "Granovetter asks people who found work through a contact how often they see that person. Of 54, about 17 percent say often. For 56 percent it is occasionally, and for 28 percent rarely. Close friends mostly know what you know. A distant contact hears other news.",
+      label: "The size and the limits",
+      evidence: "This is a small sample from one Boston suburb. A 2022 study of more than 20 million LinkedIn users tests the idea with experiments. Counted by shared friends, moderately weak ties help people change jobs the most and the very weakest help less.",
+      prompt: "Each figure is one of the 54 people.",
+      sources: [["Granovetter, 1973", "https://doi.org/10.1086/225469"], ["Rajkumar and others, 2022", "https://doi.org/10.1126/science.abl4476"]],
+    },
+    {
+      key: "habits",
+      title: "News travels, habits need company",
+      point: "Long links spread news. A habit can need wide links between neighbouring groups.",
+      text: "A habit often needs a nudge from more than one friend, so people here join in only after two friends have. With long links the habit stays in its first group. With wide joins it reaches everyone.",
+      label: "Has anyone tested this?",
+      evidence: "Damon Centola’s 2010 experiment places 1,528 volunteers in online networks. A health behaviour reaches 54 percent of people in tightly grouped networks and 38 percent in random ones. Later work finds this advantage only in some conditions.",
+      prompt: "Left: 140 extra links between neighbouring groups. Right: the same 140 as long links.",
+      sources: [["Centola, 2010", "https://doi.org/10.1126/science.1185231"], ["A 2024 theory paper on the limits", "https://arxiv.org/abs/2411.07907"]],
+    },
+    {
+      key: "twenty",
+      title: "Where the claim stops",
+      point: "A short chain can exist without anyone being able to find it.",
+      text: "Most strangers have a short chain between them, but the person at the other end may still not help. In the folder study by Jeffrey Travers and Milgram, 71 percent of the folders that set off do not arrive. In real life links also form, fade and break, and this town leaves that out.",
+      label: "More reasons for care",
+      evidence: "Judith Kleinfeld’s search of Milgram’s papers finds an earlier trial where 3 of 60 folders arrive, and starters who are not a fair sample of the public. Where data are good, as with Facebook, they cover one service.",
+      prompt: "Open Experiment and build a town where strangers cannot reach each other.",
+      sources: [["Travers and Milgram, 1969", "https://doi.org/10.2307/2786545"], ["Kleinfeld, 2002", "https://doi.org/10.1007/BF02717530"]],
+    },
+  ];
+  return { scenes, opening, captions, lessons, parts };
+});
+</script>
+    <script>"use strict";
+// The stage. Everything on it is light, added to black: thin threads that brighten where
+// they cross, a tight halo round each mark, and trails that linger and fade. The numbers
+// for halo, trail and fade are the ones Artificial Life uses. The shapes are this story's
+// own: people are small standing figures made of a few threads, a link is a bundle of
+// threads in the colours of the two people who hold it, and a message is a run of sparks.
+const HUES = ["#ffb652", "#54e5c4", "#ff6285", "#82a6ff"];
+const INK = { fg: "#f0eee7", ash: "#8fa0b5", dim: "#56657a", brass: "#e5bc6f", ground: "#05070b" };
+const TAU = Math.PI * 2;
+const LINGER = 0.949; // the share of a trail left after each sixtieth of a second
+const fade = (hex, a) => hex.slice(0, 7) + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+const strength = (hex) => (hex.length > 7 ? parseInt(hex.slice(7), 16) / 255 : 1);
+
+// A standing figure, feet at (0, 0) and h tall: threads that leave the neck, open at the
+// shoulders, close at the hips and run down two legs, fading towards the ground, under a
+// small bright head.
+function drawFigure(g, h, colour) {
+  const m = h < 9 ? 1 : h < 20 ? 2 : h < 34 ? 3 : h < 60 ? 5 : 8, ink = g.createLinearGradient(0, -h * 0.66, 0, 0);
+  ink.addColorStop(0, colour);
+  ink.addColorStop(0.55, fade(colour, 0.8));
+  ink.addColorStop(1, fade(colour, 0.2));
+  g.globalCompositeOperation = "lighter";
+  g.lineCap = "round";
+  g.strokeStyle = ink;
+  g.fillStyle = colour;
+  for (let k = -m; k <= m; k++) {
+    const s = k / m;
+    const body = new Path2D();
+    const side = s < 0 ? -1 : 1;
+    body.moveTo(s * h * 0.02, -h * 0.68);
+    body.bezierCurveTo(s * h * 0.25, -h * 0.69, s * h * 0.17, -h * 0.48, s * h * 0.09, -h * 0.36);
+    if (k || m < 3) body.quadraticCurveTo((side * 0.05 + s * 0.09) * h, -h * 0.2, k ? (side * 0.065 + s * 0.035) * h : 0, 0);
+    for (const [w, a] of [[0.11, 0.05], [Math.max(0.016, 0.55 / h), 0.6]]) {
+      g.globalAlpha = a;
+      g.lineWidth = w * h;
+      g.stroke(body);
+    }
+  }
+  const core = Math.max(0.075, 0.95 / h) * h, halo = g.createRadialGradient(0, -h * 0.82, core * 0.6, 0, -h * 0.82, h * 0.34);
+  halo.addColorStop(0, fade(colour, 0.5));
+  halo.addColorStop(0.3, fade(colour, 0.13));
+  halo.addColorStop(1, fade(colour, 0));
+  g.globalAlpha = 1;
+  for (const [r, ink] of [[h * 0.34, halo], [core, fade(colour, 0.94)]]) {
+    g.fillStyle = ink;
+    g.beginPath();
+    g.arc(0, -h * 0.82, r, 0, TAU);
+    g.fill();
+  }
+}
+// Figures are drawn once per colour and size, then stamped.
+const stamps = new Map();
+function figure(g, x, y, h, colour, light = 1) {
+  const size = Math.max(2, Math.round(h * 2) / 2), hex = colour.slice(0, 7), key = hex + size;
+  let s = stamps.get(key);
+  if (!s) {
+    s = document.createElement("canvas");
+    s.width = Math.ceil(size * 2.2);
+    s.height = Math.ceil(size * 3.2);
+    const p = s.getContext("2d");
+    p.setTransform(2, 0, 0, 2, s.width / 2, size * 2.7);
+    drawFigure(p, size, hex);
+    if (stamps.size > 900) stamps.clear();
+    stamps.set(key, s);
+  }
+  const was = [g.globalAlpha, g.globalCompositeOperation], k = h / size / 2;
+  g.globalCompositeOperation = "lighter";
+  g.globalAlpha = Math.min(1, light * strength(colour));
+  g.drawImage(s, x - (s.width / 2) * k, y - size * 2.7 * k, s.width * k, s.height * k);
+  [g.globalAlpha, g.globalCompositeOperation] = was;
+}
+// Any path as light: two wide faint strokes under a thin bright one.
+function glow(g, path, colour, width, light = 1) {
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  g.lineCap = g.lineJoin = "round";
+  g.strokeStyle = colour;
+  for (const [w, a] of [[7, 0.036], [3.2, 0.115], [1, 0.94]]) {
+    g.globalAlpha = a * light;
+    g.lineWidth = w * width;
+    g.stroke(path);
+  }
+  g.restore();
+}
+// A spark: halo, body and core.
+function spark(g, x, y, r, colour, light = 1) {
+  g.fillStyle = colour;
+  for (const [k, a] of [[3.9, 0.036], [1.96, 0.115], [1, 0.94]]) {
+    g.globalAlpha = a * light;
+    g.beginPath();
+    g.arc(x, y, r * k, 0, TAU);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+// A thread is a quadratic curve. `s` from -1 to 1 is its place in the bundle.
+const bend = (c, s) => [c.mx + c.nx * s, c.my + c.ny * s];
+const along = (c, u, s = 0) => {
+  const v = 1 - u, [mx, my] = bend(c, s);
+  return [v * v * c.x0 + 2 * u * v * mx + u * u * c.x1, v * v * c.y0 + 2 * u * v * my + u * u * c.y1];
+};
+const place = (n, k) => (n > 1 ? (k / (n - 1)) * 2 - 1 : 0);
+
+class Stage {
+  constructor(canvas, host) {
+    this.canvas = canvas;
+    this.host = host;
+    this.g = canvas.getContext("2d", { alpha: false });
+    this.history = document.createElement("canvas");
+    this.pen = this.history.getContext("2d", { alpha: false });
+    this.spots = new Map();
+    this.clock = 0;
+    this.trails = true;
+  }
+  fit() {
+    const ratio = Math.min(2, window.devicePixelRatio || 1), box = this.canvas.getBoundingClientRect(), f = this.host.getBoundingClientRect();
+    this.size(box.width, box.height, ratio, { x: f.left - box.left, y: f.top - box.top, w: f.width, h: f.height });
+  }
+  size(width, height, ratio, rect) {
+    const w = Math.round(width * ratio), h = Math.round(height * ratio);
+    this.w = width;
+    this.h = height;
+    this.rect = rect;
+    if (this.canvas.width !== w || this.canvas.height !== h || !this.sized) {
+      this.canvas.width = this.history.width = w;
+      this.canvas.height = this.history.height = h;
+      this.ratio = ratio;
+      this.sized = true;
+      this.wipe();
+    }
+    this.g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    this.pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  // Forget every trail.
+  wipe() {
+    this.pen.setTransform(1, 0, 0, 1, 0, 0);
+    this.pen.globalAlpha = 1;
+    this.pen.globalCompositeOperation = "source-over";
+    this.pen.fillStyle = INK.ground;
+    this.pen.fillRect(0, 0, this.history.width, this.history.height);
+  }
+  // Let `dt` seconds pass: trails fade, and people shift a little where they stand.
+  pass(dt) {
+    this.clock += dt;
+    this.pen.globalCompositeOperation = "source-over";
+    this.pen.globalAlpha = this.trails ? 1 - Math.pow(LINGER, dt * 60) : 1;
+    this.pen.fillStyle = INK.ground;
+    this.pen.fillRect(0, 0, this.w, this.h);
+    this.pen.globalAlpha = 1;
+    this.pen.globalCompositeOperation = "lighten"; // never darker than the page
+    this.pen.fillRect(0, 0, this.w, this.h);
+  }
+  clear() {
+    const g = this.g;
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = "copy";
+    g.drawImage(this.history, 0, 0);
+    g.restore();
+    this.last = null;
+  }
+
+  // Where everyone stands, for a network in a rectangle.
+  place(net, rect) {
+    const key = [net.n, net.groups, rect.x, rect.y, rect.w, rect.h].map((v) => Math.round(v)).join();
+    let spot = this.spots.get(key);
+    if (!spot) {
+      const top = Math.min(40, rect.h * 0.08), room = rect.h - top - 8;
+      const wide = rect.w / 2.5, tilt = Math.max(0.4, Math.min(0.72, room / wide / 2.4 - 0.1)), R = Math.min(wide, room / (2.4 * tilt + 0.2));
+      const cx = rect.x + rect.w / 2, cy = rect.y + top + 0.16 * R + 1.04 * tilt * R;
+      const put = (x, y) => {
+        const near = 1 / (1 - 0.13 * y);
+        return { x: cx + x * R * near, y: cy + y * R * tilt * near, s: near };
+      };
+      const ground = net.ring ? ring(net) : clubGround(net), home = ground.people.map((p) => put(...p)), centres = ground.centres.map((p) => put(...p));
+      spot = { rect, R, tilt, cx, cy, home, people: home.map((p) => ({ ...p })), centres, reach: ground.reach * R, tall: Math.max(4.5, Math.min(ground.tall * R, 90)) };
+      spot.order = home.map((_, i) => i).sort((a, b) => home[a].y - home[b].y);
+      if (this.spots.size > 30) this.spots.clear();
+      this.spots.set(key, spot);
+    }
+    const t = this.clock || 0, sway = t ? Math.min(6, spot.reach * 0.13) * Math.min(1, t / 2) : 0;
+    spot.people.forEach((p, i) => {
+      const a = i * 2.39996;
+      p.x = spot.home[i].x + sway * (Math.sin(t * 0.9 + a) + 0.5 * Math.sin(t * 1.7 + a * 3));
+      p.y = spot.home[i].y + sway * spot.tilt * (Math.cos(t * 0.8 + a * 2) + 0.5 * Math.sin(t * 1.5 + a));
+    });
+    return spot;
+  }
+
+  // Contour lines round the groups, in the colour of the nearest part of town. They are
+  // kept as a picture, since they change only with the layout.
+  ground(spots, light = 1, tints = null) {
+    const key = spots.map((s) => [s.R, s.rect.x, s.rect.y, s.centres.length].map(Math.round).join()).join("|") + [this.w, this.h, light, tints].join();
+    if (this.groundKey !== key) {
+      this.groundKey = key;
+      const c = (this.floor ||= document.createElement("canvas")), g = c.getContext("2d");
+      c.width = this.canvas.width;
+      c.height = this.canvas.height;
+      g.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+      const s = spots[0];
+      let ink;
+      if (tints || spots.length > 1 || s.centres.length === 34) {
+        ink = g.createLinearGradient(s.rect.x, 0, spots[spots.length - 1].rect.x + s.rect.w, 0);
+        const [a, b] = tints || [HUES[0], HUES[3]];
+        ink.addColorStop(0.3, a);
+        ink.addColorStop(0.7, b);
+      } else {
+        ink = g.createConicGradient(-Math.PI / 2, s.cx, s.cy);
+        HUES.forEach((h, i) => (ink.addColorStop(i / 4 + 0.05, h), ink.addColorStop(i / 4 + 0.2, h)));
+        ink.addColorStop(1, HUES[3]);
+      }
+      g.strokeStyle = ink;
+      contours(spots, this.w, this.h).forEach((path, i) => {
+        g.globalAlpha = Math.max(0.05, 0.2 - i * 0.012) * light;
+        g.lineWidth = 0.7;
+        g.stroke(path);
+      });
+    }
+    const g = this.g;
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = "lighter";
+    g.drawImage(this.floor, 0, 0);
+    g.restore();
+  }
+
+  // The bundle of a link: its two ends, its crest, and how far its threads open there.
+  curve(spot, a, b, kind) {
+    const p = spot.people[a], q = spot.people[b], far = Math.hypot(p.x - q.x, (p.y - q.y) / spot.tilt), grip = this.grip || 0.5;
+    const lift = kind === "group" ? 0.42 * far : kind === "long" ? 0.1 * spot.R + 0.26 * far : kind === "random" ? 0.16 * far : 0.36 * far;
+    const y0 = p.y - spot.tall * p.s * grip, y1 = q.y - spot.tall * q.s * grip, dx = q.x - p.x, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+    const breath = 1 + 0.22 * Math.sin((this.clock || 0) * 0.7 + a);
+    const open = (kind === "group" ? 0.12 * far : kind === "long" ? 2.6 : kind === "random" ? 0 : kind === "next" ? 2 : 2 + 0.05 * far) * breath * Math.min(1.4, spot.tall / 14);
+    return { x0: p.x, y0, x1: q.x, y1, mx: (p.x + q.x) / 2, my: (y0 + y1) / 2 - lift, nx: (-dy / len) * open * 2, ny: (dx / len) * open * 2 };
+  }
+  // The middle thread as points on the screen.
+  arc(spot, a, b, kind) {
+    const c = this.curve(spot, a, b, kind), n = 22;
+    return Array.from({ length: n + 1 }, (_, i) => along(c, i / n));
+  }
+  // Threads in two colours: half of them fade out towards one end, half towards the other,
+  // so the two colours mix where the arms meet.
+  bundle(c, one, two, threads, width, light) {
+    const g = this.g, ink = (from, to, back) => {
+      const s = g.createLinearGradient(c.x0, c.y0, c.x1, c.y1);
+      s.addColorStop(0, fade(from, back ? 0.12 : 1));
+      s.addColorStop(0.5, fade(back ? to : from, 0.85));
+      s.addColorStop(1, fade(to, back ? 1 : 0.12));
+      return s;
+    }, inks = [ink(one, one, false), ink(two, two, true)];
+    g.lineWidth = width;
+    g.globalAlpha = light;
+    for (let k = 0; k < threads; k++) {
+      g.strokeStyle = inks[k % 2];
+      g.beginPath();
+      g.moveTo(c.x0, c.y0);
+      g.quadraticCurveTo(...bend(c, place(threads, k)), c.x1, c.y1);
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+  // Part of a link, from u0 to u1, left on the history as a trail.
+  streak(c, threads, u0, u1, colour, width, light) {
+    if (!this.trails || u1 <= u0) return;
+    const n = Math.max(1, Math.ceil((u1 - u0) * 14)), path = new Path2D();
+    for (let k = 0; k < threads; k++) {
+      const s = place(threads, k);
+      path.moveTo(...along(c, u0, s));
+      for (let i = 1; i <= n; i++) path.lineTo(...along(c, u0 + ((u1 - u0) * i) / n, s));
+    }
+    // On the picture as well as the history, so that a trail always touches its spark.
+    for (const g of [this.pen, this.g]) {
+      g.save();
+      g.globalCompositeOperation = "lighter";
+      g.lineCap = "butt";
+      g.strokeStyle = colour;
+      g.lineWidth = width;
+      g.globalAlpha = light;
+      g.stroke(path);
+      g.restore();
+    }
+  }
+
+  hue(net, i, o) {
+    if (o.colour) return o.colour(i);
+    return HUES[Math.floor((net.group[i] / net.groups) * 4)];
+  }
+
+  // Sparks on every link the message crosses between rounds t0 and t1.
+  carry(net, spot, when, t0, t1, o, light, size) {
+    const g = this.g;
+    g.globalCompositeOperation = "lighter";
+    for (const l of net.links) {
+      const a = when[l.a], b = when[l.b];
+      if (a < 0 || b < 0 || Math.abs(a - b) !== 1) continue;
+      const r = Math.min(a, b);
+      if (t1 < r || t0 > r + 1) continue;
+      const from = a < b ? l.a : l.b, to = a < b ? l.b : l.a, c = this.curve(spot, from, to, l.kind);
+      const threads = l.kind === "long" ? 3 : l.kind === "random" || l.kind === "group" ? 1 : 2, hue = this.hue(net, from, o);
+      this.streak(c, threads, Math.max(0, t0 - r), Math.min(1, t1 - r), hue, size * 0.8, 0.7 * light);
+      if (t1 <= r + 1) for (let k = 0; k < threads; k++) spark(g, ...along(c, t1 - r, place(threads, k)), size, hue, light);
+    }
+  }
+  // Sparks that keep running along links that stay lit, each at its own moment.
+  drift(net, spot, kinds, o, size) {
+    const g = this.g, t = this.clock;
+    if (!t) return;
+    g.globalCompositeOperation = "lighter";
+    net.links.forEach((l, i) => {
+      if (!kinds.includes(l.kind)) return;
+      const speed = l.kind === "long" ? 0.42 : 0.55, at = t * speed + ((l.a * 0.618 + l.b * 0.37) % 1), u = at % 1, back = Math.floor(at) % 2;
+      const c = back ? this.curve(spot, l.b, l.a, l.kind) : this.curve(spot, l.a, l.b, l.kind), hue = this.hue(net, back ? l.b : l.a, o), n = l.kind === "long" ? 3 : 1;
+      this.streak(c, n, Math.max(0, u - speed * (o.dt || 0)), u, hue, size, 0.42);
+      for (let k = 0; k < n; k++) spark(g, ...along(c, u, place(n, k)), size * 0.85, hue, 0.8);
+    });
+  }
+
+  // A network with a message on its way at time t, in rounds.
+  //   when: the round each person is reached; lit: everyone counts as reached
+  //   was: the time of the last picture, dt: seconds since then
+  //   show: "long" brings those links forward; focus: one group; mark: a link [a, b]
+  town(net, o, rect = this.rect) {
+    const g = this.g, spot = this.place(net, rect), t = o.lit ? 1e9 : o.t, hue = (i) => this.hue(net, i, o);
+    const heard = (i) => (o.lit ? 1 : o.when[i] < 0 || t < o.when[i] - 1e-6 ? 0 : Math.min(1, 0.55 + (t - o.when[i]) * 0.9 + (t >= o.end ? 1 : 0)));
+    const out = (i) => o.focus !== undefined && net.group[i] !== o.focus;
+    if (!o.bare) this.last = { net, spot };
+    this.pinned = [];
+    this.grip = 0.5 * (o.small || 1);
+    g.save();
+    if (o.focus !== undefined) g.beginPath(), g.rect(0, 0, this.w, this.rect.y + this.rect.h), g.clip();
+    g.globalCompositeOperation = "lighter";
+    g.lineCap = "round";
+    const thin = Math.max(0.5, Math.min(1.1, spot.tall / 26)), near = o.focus !== undefined, batch = new Map();
+    // A long link is one narrow ribbon, so that the links can be counted. Past sixty, it is
+    // drawn with fewer threads.
+    const many = net.links.filter((l) => l.kind === "long").length > 60;
+    for (const l of net.links) {
+      const lit = Math.min(heard(l.a), heard(l.b)), quiet = out(l.a) || out(l.b), c = this.curve(spot, l.a, l.b, l.kind);
+      let light = 0.24 + 0.76 * lit;
+      if (quiet) light *= 0.2;
+      if (o.show === "long" && l.kind !== "long") light *= 0.42;
+      if (l.kind === "long") {
+        if (!many) this.bundle(c, hue(l.a), hue(l.b), 2, 7, 0.07 * light);
+        this.bundle(c, hue(l.a), hue(l.b), many ? 2 : 5, thin, (many ? 0.45 : 0.72) * light);
+      }
+      else if (l.kind === "next") this.bundle(c, hue(l.a), hue(l.b), near ? 7 : 4, thin, 0.6 * light);
+      else if (l.kind === "real") this.bundle(c, hue(l.a), hue(l.b), 7, thin, 0.34 * light);
+      else {
+        // Links inside a group share a colour, so they are stroked together, one set per thread.
+        const n = l.kind === "random" ? 1 : near ? 5 : 2, a = Math.round((l.kind === "random" ? 0.26 : near ? 0.34 : 0.32) * light * 40) / 40;
+        for (let k = 0; k < n; k++) {
+          const key = fade(hue(k % 2 ? l.b : l.a), a) + k + (l.a % 3);
+          if (!batch.has(key)) batch.set(key, new Path2D());
+          const path = batch.get(key);
+          path.moveTo(c.x0, c.y0);
+          path.quadraticCurveTo(...bend(c, place(n, k)), c.x1, c.y1);
+        }
+      }
+    }
+    g.lineWidth = thin;
+    for (const [key, path] of batch) (g.strokeStyle = key.slice(0, 9)), g.stroke(path);
+    for (const i of spot.order) {
+      const p = spot.people[i], on = heard(i), h = spot.tall * p.s * (o.small || 1);
+      figure(g, p.x, p.y, h, hue(i), out(i) ? 0.16 : 0.34 + 0.66 * on);
+      // The moment the news arrives.
+      if (on && !o.lit && t - o.when[i] < 1 && t < o.end) spark(g, p.x, p.y - h * 0.83, h * 0.13, hue(i), 1 - (t - o.when[i]));
+    }
+    const size = Math.max(0.8, Math.min(1.9, spot.tall * 0.09));
+    if (o.dt && !o.lit) {
+      if (o.t < o.end) this.carry(net, spot, o.when, o.was, o.t, o, 1, size);
+      else {
+        // The message has arrived everywhere. It is sent again, fainter, for as long as you watch.
+        const loop = o.end + 1.5, e = ((o.since || 0) * o.pace) % loop;
+        this.carry(net, spot, o.when, Math.max(0, e - o.dt * o.pace), e, o, 0.6, size * 0.9);
+      }
+    } else if (o.lit && this.clock) this.drift(net, spot, near ? ["group", "next"] : ["long", "next", "real"], o, near ? 1.5 : size);
+    if (o.mark) this.bold(spot, o.mark, net.link(...o.mark)?.kind || "real");
+    if (o.chain) for (let i = 1; i < o.chain.length; i++) this.bold(spot, [o.chain[i - 1], o.chain[i]], net.link(o.chain[i - 1], o.chain[i]).kind);
+    if (o.chain) for (const i of o.chain) figure(g, spot.people[i].x, spot.people[i].y, spot.tall * spot.people[i].s, INK.fg);
+    g.globalCompositeOperation = "source-over";
+    for (const [i, text] of o.pins || []) this.pin(spot, i, text);
+    g.restore();
+  }
+  // The shortest chain, or the next link to be cut: more threads, in brass and white.
+  bold(spot, [a, b], kind) {
+    const g = this.g, c = this.curve(spot, a, b, kind);
+    g.globalCompositeOperation = "lighter";
+    g.lineCap = "round";
+    for (const [w, light] of [[13, 0.05], [6, 0.1]]) this.bundle(c, INK.brass, INK.brass, 1, w, light);
+    this.bundle(c, "#ffd58a", "#fff3d6", kind === "long" ? 7 : 5, Math.max(0.6, Math.min(1.2, spot.tall / 24)), 0.62);
+  }
+  // A name over somebody's head, on a thin line, kept inside the figure.
+  pin(spot, i, text) {
+    const g = this.g, p = spot.people[i], h = spot.tall * p.s;
+    g.font = "500 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    const w = g.measureText(text).width + 6, x = Math.max(spot.rect.x + 6, Math.min(spot.rect.x + spot.rect.w - w - 6, p.x - w / 2)), top = Math.max(spot.rect.y + 2, p.y - h - 34);
+    let y = top;
+    for (const q of this.pinned) if (x < q.x + q.w + 3 && q.x < x + w + 3 && Math.abs(q.y - y) < 21) y = Math.max(spot.rect.y + 2, q.y - 22);
+    this.pinned.push({ x, y, w });
+    figure(g, p.x, p.y, h * 1.15, INK.fg);
+    const stem = g.createLinearGradient(0, y + 18, 0, p.y - h);
+    stem.addColorStop(0, INK.brass);
+    stem.addColorStop(1, fade(INK.brass, 0.25));
+    g.strokeStyle = stem;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(p.x, y + 19);
+    g.lineTo(p.x, p.y - h);
+    g.stroke();
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.lineJoin = "round";
+    g.lineWidth = 5;
+    g.strokeStyle = fade(INK.ground, 0.82);
+    g.strokeText(text, x + 3, y + 10);
+    g.fillStyle = INK.fg;
+    g.fillText(text, x + 3, y + 10);
+    g.textBaseline = "alphabetic";
+  }
+
+  person(x, y, within = 30) {
+    if (!this.last) return null;
+    let best = null, least = within;
+    this.last.spot.people.forEach((p, i) => {
+      const d = Math.hypot(p.x - x, p.y - this.last.spot.tall * p.s * 0.45 - y);
+      if (d < least) (least = d), (best = i);
+    });
+    return best;
+  }
+  // The nearest link to a point. Long links win a near tie, since they are drawn on top.
+  link(x, y, within = 14) {
+    if (!this.last) return null;
+    let best = null, least = within;
+    for (const l of this.last.net.links) {
+      const points = this.arc(this.last.spot, l.a, l.b, l.kind);
+      for (let i = 1; i < points.length; i++) {
+        const [px, py] = points[i - 1], dx = points[i][0] - px, dy = points[i][1] - py;
+        const u = Math.max(0, Math.min(1, ((x - px) * dx + (y - py) * dy) / (dx * dx + dy * dy || 1)));
+        const d = Math.hypot(px + u * dx - x, py + u * dy - y) - (l.kind === "long" ? 3 : 0);
+        if (d < least) (least = d), (best = l);
+      }
+    }
+    return best;
+  }
+}
+
+// Ground positions for a town: groups round a ring, each a loose cluster.
+function ring(net) {
+  const { groups, size } = net, r = Network.rng(41), reach = Math.min(0.118, (0.42 * TAU) / groups);
+  const people = [], centres = [];
+  for (let g = 0; g < groups; g++) {
+    const a = ((g + 0.5) / groups) * TAU - Math.PI / 2, c = [Math.cos(a), Math.sin(a)], turn = r() * TAU;
+    centres.push(c);
+    for (let i = 0; i < size; i++) {
+      const d = reach * Math.sqrt((i + 0.35) / size) * 0.98, b = turn + i * 2.39996 + (r() - 0.5) * 0.25;
+      people.push([c[0] + d * Math.cos(b), c[1] + d * Math.sin(b) * 1.15]);
+    }
+  }
+  return { people, centres, reach, tall: Math.min(0.062, reach * 0.52) };
+}
+// Ground positions for the karate club: friends pull together, everyone else pushes
+// apart, then turned so that member 1 is on the left and member 34 on the right.
+let club = null;
+function clubGround(net) {
+  if (club) return club;
+  const n = net.n, r = Network.rng(5), p = Array.from({ length: n }, () => [r() - 0.5, r() - 0.5]), full = Network.karate();
+  for (let step = 0; step < 700; step++) {
+    const move = p.map(() => [0, 0]), heat = 0.06 * (1 - step / 700) + 0.002;
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        const dx = p[i][0] - p[j][0], dy = p[i][1] - p[j][1], d = Math.hypot(dx, dy) || 1e-3, f = 0.055 / d / d - (full.link(i, j) ? d * 2.1 : 0);
+        move[i][0] += (dx / d) * f * d, move[i][1] += (dy / d) * f * d, move[j][0] -= (dx / d) * f * d, move[j][1] -= (dy / d) * f * d;
+      }
+    p.forEach((q, i) => {
+      const [x, y] = [move[i][0] - q[0] * 0.5, move[i][1] - q[1] * 0.5], len = Math.hypot(x, y) || 1, k = Math.min(len, heat) / len;
+      (q[0] += x * k), (q[1] += y * k);
+    });
+  }
+  const a = -Math.atan2(p[33][1] - p[0][1], p[33][0] - p[0][0]), c = Math.cos(a), s = Math.sin(a), turned = p.map(([x, y]) => [x * c - y * s, x * s + y * c]);
+  const span = (k) => [Math.min(...turned.map((q) => q[k])), Math.max(...turned.map((q) => q[k]))], [x0, x1] = span(0), [y0, y1] = span(1);
+  const people = turned.map(([x, y]) => [((x - x0) / (x1 - x0)) * 2.1 - 1.05, ((y - y0) / (y1 - y0)) * 2 - 1]);
+  return (club = { people, centres: people, reach: 0.1, tall: 0.085 });
+}
+
+// Contours of the distance to the nearest group, by marching squares.
+function contours(spots, w, h) {
+  const cell = 5, nx = Math.ceil(w / cell) + 2, ny = Math.ceil(h / cell) + 2, field = new Float32Array(nx * ny);
+  const levels = [0.17, 0.215, 0.27, 0.335, 0.41, 0.5, 0.6, 0.72, 0.86, 1.02, 1.2, 1.42, 1.7, 2.05];
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) {
+      let sum = 0;
+      for (const s of spots) {
+        const grow = s.centres.length === 34 ? 0.55 : 1;
+        for (const c of s.centres) {
+          const d = Math.hypot((i * cell - c.x) / (s.R * c.s), (j * cell - c.y) / (s.R * c.s * s.tilt)) / grow;
+          sum += Math.exp(-d * 14);
+        }
+      }
+      field[j * nx + i] = -Math.log(sum + 1e-30) / 14;
+    }
+  return levels.map((v) => {
+    const path = new Path2D(), cut = (a, b) => (v - a) / (b - a);
+    for (let j = 0; j < ny - 1; j++)
+      for (let i = 0; i < nx - 1; i++) {
+        const a = field[j * nx + i], b = field[j * nx + i + 1], c = field[(j + 1) * nx + i + 1], d = field[(j + 1) * nx + i], at = [];
+        if (a < v !== b < v) at.push([i + cut(a, b), j]);
+        if (b < v !== c < v) at.push([i + 1, j + cut(b, c)]);
+        if (d < v !== c < v) at.push([i + cut(d, c), j + 1]);
+        if (a < v !== d < v) at.push([i, j + cut(a, d)]);
+        for (let k = 0; k + 1 < at.length; k += 2) path.moveTo(at[k][0] * cell, at[k][1] * cell), path.lineTo(at[k + 1][0] * cell, at[k + 1][1] * cell);
+      }
+    return path;
+  });
+}
+</script>
+    <script>"use strict";
+// Scenes that are not one town: the average Facebook chain, three measured networks,
+// Granovetter's job contacts, and two towns side by side. Each has a limit in rounds
+// or cuts, a drawing, its measures, and a sentence for people who cannot see it.
+const halves = (r) => {
+  const edge = r.w < 500 ? 0 : 14, w = (r.w - edge) / 2, h = r.h - (r.w < 500 ? 30 : 44);
+  return [{ ...r, x: r.x + edge, w, h }, { ...r, x: r.x + edge + w, w, h }];
+};
+const label = (g, s, x, y, colour = INK.fg, align = "left", size = 14) => {
+  g.font = `500 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  g.textAlign = align;
+  g.fillStyle = colour;
+  g.fillText(s, x, y);
+};
+// One step of a chain: a bundle of threads between two points, drawn up to `part` of its
+// length, with a run of sparks at its tip while the message is on it.
+function hop(stage, x0, x1, y, lift, colour, width, part = 1, back = 0, light = 1) {
+  const g = stage.g, open = Math.min(7, lift * 0.35), c = { x0, y0: y, x1, y1: y, mx: (x0 + x1) / 2, my: y - lift * 2, nx: 0, ny: open * 2 }, n = lift > 12 ? 7 : 4;
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  g.lineCap = "round";
+  for (let k = 0; k < n && light; k++) {
+    const path = new Path2D(), s = place(n, k);
+    path.moveTo(x0, y);
+    for (let i = 1; i <= 16; i++) path.lineTo(...along(c, (part * i) / 16, s));
+    g.strokeStyle = colour;
+    g.globalAlpha = 0.09 * light;
+    g.lineWidth = width * 3;
+    g.stroke(path);
+    g.globalAlpha = 0.5 * light;
+    g.lineWidth = Math.max(0.7, width * 0.42);
+    g.stroke(path);
+  }
+  if (part < 1 && part > 0)
+    for (let k = 0; k < n; k++) spark(g, ...along(c, part, place(n, k)), Math.max(0.9, width * 0.6), colour);
+  g.restore();
+  if (part > back && back >= 0) stage.streak(c, n, back, part, colour, Math.max(0.9, width * 0.6), 0.45);
+}
+// A message that keeps walking a finished chain of `links` steps.
+function walk(stage, x, links, y, lift, colour, width, since, dt, pace) {
+  if (!dt || since <= 0) return;
+  const at = (since * pace) % (links + 1.5), before = Math.max(0, at - dt * pace);
+  for (let i = 0; i < links; i++) {
+    const own = Math.min(1, links - i), u = (at - i) / own;
+    if (u > 0 && u < 1) hop(stage, x(i), x(Math.min(links, i + 1)), y, lift, colour, width, u, Math.max(0, (before - i) / own), 0.001);
+  }
+}
+
+const worlds = {
+  facebook: class {
+    constructor() {
+      this.rows = [{ year: 2011, people: 721, between: 3.74, name: "721 million" }, { year: 2016, people: 1590, between: 3.57, name: "1.59 billion" }];
+      this.limit = 5;
+      this.about = "Two rows. In 2011, 721 million people with 3.74 people between any two on average. In 2016, 1.59 billion people with 3.57 between.";
+    }
+    draw(stage, t, was = t, dt = 0, since = 0) {
+      const g = stage.g, r = stage.rect, small = r.w < 500, pad = small ? 16 : Math.max(24, r.w * 0.07), high = (r.h - (small ? 8 : 44)) / 2;
+      this.rows.forEach((row, k) => {
+        const top = r.y + (small ? 6 : 40) + k * high, left = r.x + pad, wide = r.w - 2 * pad, colour = k ? INK.brass : "#82a6ff";
+        label(g, `${row.year}: ${row.name} people`, left, top + 14, INK.fg, "left", small ? 12.5 : 15);
+        label(g, `${row.between} people between`, left + wide, top + 14, colour, "right", small ? 12.5 : 15);
+        // The crowd, one figure for every ten million people.
+        const n = Math.round(row.people / 10), per = 80, step = wide / per, tall = Math.min(step * 1.5, high * 0.12);
+        for (let i = 0; i < n; i++) figure(g, left + ((i % per) + 0.5) * step, top + 24 + tall + Math.floor(i / per) * tall * 1.25, tall, fade(colour, 0.5));
+        const y = top + high * (small ? 0.88 : 0.86), size = Math.min(high * 0.24, 46), links = row.between + 1, gap = wide / 4.74 * 0.94, x = (i) => left + size * 0.4 + i * gap;
+        for (let i = 0; i < Math.ceil(links); i++) {
+          const from = x(i), to = i + 1 > links ? x(links) : x(i + 1), part = Math.min(1, (t - i) / Math.min(1, links - i));
+          if (part > 0) hop(stage, from, to, y - size * 0.45, size * 0.5, colour, small ? 1.6 : 2.4, part, dt ? (was - i) / Math.min(1, links - i) : 1);
+        }
+        walk(stage, x, links, y - size * 0.45, size * 0.5, "#fff3d6", small ? 1.6 : 2.4, since, dt, 1.4);
+        for (let i = 0; i <= Math.ceil(row.between); i++) {
+          const on = t >= i - 1e-6, share = Math.min(1, row.between - i + 1);
+          g.save();
+          if (i && share < 1) figure(g, x(i), y, size, INK.dim), g.beginPath(), g.rect(x(i) - size * 0.3, y - size * share, size, size * share + 2), g.clip();
+          figure(g, x(i), y, size, i === 0 ? INK.fg : on ? colour : INK.dim);
+          g.restore();
+        }
+        figure(g, x(links), y, size, t >= links ? INK.fg : INK.dim);
+      });
+    }
+    measures() {
+      return [["People, 2016", "1.59 billion"], ["Handshakes", "4.57"], ["People between", "3.57"], ["In 2011", "3.74"]];
+    }
+  },
+
+  three: class {
+    constructor() {
+      this.rows = [["Film actors", 3.65, 2.99], ["Power grid", 18.7, 12.4], ["Worm’s nerve cells", 2.65, 2.25]];
+      this.limit = 19;
+      this.about = "Average distance in three real networks and in random ones of the same size: film actors 3.65 against 2.99, power grid 18.7 against 12.4, worm nerve cells 2.65 against 2.25.";
+    }
+    draw(stage, t, was = t, dt = 0, since = 0) {
+      const g = stage.g, r = stage.rect, small = r.w < 500, pad = small ? 16 : Math.max(24, r.w * 0.06), top = small ? 4 : 44, high = (r.h - top - 6) / 3, step = (r.w - 2 * pad - (small ? 34 : 60)) / 18.7;
+      this.rows.forEach(([name, real, random], k) => {
+        const y0 = r.y + top + k * high, left = r.x + pad;
+        label(g, name, left, y0 + 13, INK.fg, "left", small ? 12.5 : 15);
+        [[real, INK.brass], [random, INK.ash]].forEach(([v, colour], j) => {
+          const y = y0 + 16 + (high - 20) * (j ? 0.94 : 0.5), size = Math.min(high * 0.2, 20);
+          for (let i = 0; i < v; i++) {
+            const part = Math.min(1, (t - i) / Math.min(1, v - i));
+            if (part > 0) hop(stage, left + i * step + 4, left + Math.min(v, i + 1) * step + 4, y - size * 0.4, Math.min(step * 0.35, high * 0.12), colour, small ? 1.3 : 2, part, dt ? (was - i) / Math.min(1, v - i) : 1);
+          }
+          walk(stage, (i) => left + i * step + 4, v, y - size * 0.4, Math.min(step * 0.35, high * 0.12), "#fff3d6", small ? 1.3 : 2, since, dt, 4);
+          for (let i = 0; i <= Math.floor(v); i++) node(g, k, left + i * step + 4, y, Math.min(size, step * 1.1), t >= i ? colour : INK.dim);
+          node(g, k, left + v * step + 4, y, Math.min(size, step * 1.1), t >= v ? INK.fg : INK.dim);
+          if (t >= v) label(g, String(v), left + v * step + (small ? 14 : 22), y, colour, "left", small ? 12 : 15);
+        });
+      });
+    }
+    measures() {
+      return [["Film actors", "3.65"], ["Power grid", "18.7"], ["Worm", "2.65"], ["Counted in", "links"]];
+    }
+  },
+
+  jobs: class {
+    constructor() {
+      this.rows = [["Often", 9, 17], ["Occasionally", 30, 56], ["Rarely", 15, 28]];
+      this.limit = 54;
+      this.about = "54 people with a job found through a contact. 9 see the contact often, 30 occasionally and 15 rarely.";
+    }
+    draw(stage, t, was = t, dt = 0, since = 0) {
+      const g = stage.g, r = stage.rect, small = r.w < 500, pad = small ? 14 : Math.max(24, r.w * 0.06), top = r.y + (small ? 24 : 78), high = r.y + r.h - 12 - top, colours = ["#82a6ff", INK.brass, "#54e5c4"];
+      const cols = 11, step = (r.w - 2 * pad) / (cols + 1.2), rows = 5, line = high / rows, size = Math.min(line * 0.78, step * 1.15, 58);
+      let k = 0, col = 0;
+      this.rows.forEach(([name, count], b) => {
+        const across = Math.ceil(count / rows), x0 = r.x + pad + (col + b * 0.6) * step;
+        label(g, small && b === 1 ? "Occasionally" : name, x0, top - 9, colours[b], "left", small ? 12.5 : 16);
+        for (let i = 0; i < count; i++, k++) figure(g, x0 + (Math.floor(i / rows) + 0.45) * step, top + ((i % rows) + 1) * line - 4, size, k < t ? colours[b] : INK.dim);
+        col += across;
+      });
+    }
+    measures() {
+      return [["People", "54"], ["Often", "17%"], ["Occasionally", "56%"], ["Rarely", "28%"]];
+    }
+  },
+
+  orders: class {
+    constructor() {
+      this.runs = Runs.orders();
+      this.limit = Runs.CUTS;
+      this.names = ["Fewest shared first", "Most shared first"];
+      this.about = "Two copies of the town losing forty links each.";
+    }
+    draw(stage, t, was = t, dt = 0, since = 0) {
+      halves(stage.rect).forEach((r, i) => {
+        const run = this.runs[i], own = run.pieces.piece;
+        run.to(t);
+        stage.town(run.net, { lit: true, bare: true, dt, colour: (p) => (own[p] === 0 ? (i ? "#82a6ff" : "#ffb652") : INK.dim) }, r);
+        title(stage, r, run.net, this.names[i], `Largest piece: ${run.pieces.sizes[0]} of 180`, i ? "#82a6ff" : "#ffb652");
+      });
+    }
+    spots(stage) {
+      return halves(stage.rect).map((r, i) => stage.place(this.runs[i].net, r));
+    }
+    measures(t) {
+      const k = Math.min(this.limit, Math.floor(t + 1e-6));
+      return [["Links cut", `${k} of ${this.limit}`], ["Fewest first", `${this.runs[0].sizes[k][0]} together`], ["Most first", `${this.runs[1].sizes[k][0]} together`], ["Pieces", `${this.runs[0].sizes[k].length} and ${this.runs[1].sizes[k].length}`]];
+    }
+  },
+
+  habits: class {
+    constructor() {
+      this.runs = Runs.habits();
+      this.limit = Math.max(...this.runs.map((r) => r.last));
+      this.names = ["Wide joins", "Long links"];
+      this.about = "Two towns where people join in after two friends have. With wide joins everyone joins. With long links only the first group does.";
+    }
+    draw(stage, t, was = t, dt = 0, since = 0) {
+      halves(stage.rect).forEach((r, i) => {
+        const run = this.runs[i];
+        stage.town(run.net, { t, was, dt, since, pace: 1.9, end: this.limit, when: run.when, bare: true }, r);
+        title(stage, r, run.net, this.names[i], `${run.reached(t)} of 180 joined in`, i ? "#82a6ff" : "#ffb652");
+      });
+    }
+    spots(stage) {
+      return halves(stage.rect).map((r, i) => stage.place(this.runs[i].net, r));
+    }
+    measures(t) {
+      return [["Links in each", String(this.runs[0].net.links.length)], ["Friends needed", "2"], ["Wide joins", `${this.runs[0].reached(t)} of 180`], ["Long links", `${this.runs[1].reached(t)} of 180`]];
+    }
+  },
+};
+function title(stage, r, net, name, count, colour) {
+  const small = r.w < 260, x = r.x + r.w / 2, spot = stage.place(net, r), low = Math.max(...spot.people.map((p) => p.y)), y = Math.min(r.y + r.h + (small ? 11 : 16), low + (small ? 22 : 40));
+  label(stage.g, name, x, y, colour, "center", small ? 12.5 : 16);
+  label(stage.g, count, x, small ? y + 14 : y + 19, "#c6d0db", "center", small ? 11.5 : 14);
+}
+// What each network joins: a person, a pylon, a nerve cell.
+function node(g, kind, x, y, h, colour) {
+  if (kind === 0) return figure(g, x, y, h, colour);
+  const path = new Path2D(), light = strength(colour);
+  if (kind === 1) {
+    path.moveTo(x - h * 0.24, y), path.lineTo(x, y - h), path.lineTo(x + h * 0.24, y);
+    path.moveTo(x - h * 0.34, y - h * 0.66), path.lineTo(x + h * 0.34, y - h * 0.66);
+    path.moveTo(x - h * 0.17, y - h * 0.3), path.lineTo(x + h * 0.17, y - h * 0.3);
+    return glow(g, path, colour, Math.max(0.8, h / 18), light);
+  }
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * TAU - 0.5, ex = x + Math.cos(a) * h * 0.55, ey = y - h * 0.4 + Math.sin(a) * h * 0.46;
+    path.moveTo(x, y - h * 0.4);
+    path.quadraticCurveTo((x + ex) / 2 + Math.sin(a) * h * 0.1, (y - h * 0.4 + ey) / 2 - Math.cos(a) * h * 0.1, ex, ey);
+  }
+  glow(g, path, colour, Math.max(0.8, h / 18), light);
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  spark(g, x, y - h * 0.4, h * 0.13, colour, light);
+  g.restore();
+}
+</script>
+    <script>"use strict";
+// The strip under the figure. One small chart per scene, each drawn from the same
+// counts the measures use.
+const say = (v, digits = 1) => v.toFixed(digits);
+class Chart {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.g = canvas.getContext("2d");
+  }
+  begin() {
+    const ratio = Math.min(2, window.devicePixelRatio || 1), box = this.canvas.getBoundingClientRect(), g = this.g;
+    const w = Math.round(box.width * ratio), h = Math.round(box.height * ratio);
+    if (this.canvas.width !== w || this.canvas.height !== h) (this.canvas.width = w), (this.canvas.height = h);
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, box.width, box.height);
+    this.small = box.width < 480;
+    this.box = { l: this.small ? 36 : 38, r: box.width - 8, t: 10, b: box.height - 20, w: box.width };
+    g.font = `${this.small ? 11 : 12}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    g.lineJoin = "round";
+  }
+  text(s, x, y, colour = "#aab5c1", align = "left") {
+    const g = this.g;
+    g.textAlign = align;
+    g.fillStyle = colour;
+    g.fillText(s, x, y);
+  }
+  axes(x, y, xs, ys, name) {
+    const g = this.g, b = this.box;
+    g.lineWidth = 1;
+    for (const [v, s] of ys) {
+      g.strokeStyle = "#28303a";
+      g.beginPath();
+      g.moveTo(b.l, Math.round(y(v)) + 0.5);
+      g.lineTo(b.r, Math.round(y(v)) + 0.5);
+      g.stroke();
+      this.text(s, b.l - 6, y(v) + 4, "#aab5c1", "right");
+    }
+    const last = xs[xs.length - 1];
+    const end = this.g.measureText(`${last} ${name}`).width + 14;
+    for (const v of xs.filter((v) => v === last || x(v) < b.r - end)) this.text(v === last ? `${v} ${name}` : String(v), v === last ? b.r : x(v), b.b + 15, "#aab5c1", v === last ? "right" : v === 0 ? "left" : "center");
+  }
+  // Lines, marks and bars are light on black, like the stage: a faint halo, a soft body
+  // and a thin bright core.
+  line(points, colour, width = 1.5, dash = []) {
+    if (!points.length) return;
+    const path = new Path2D();
+    points.forEach((p, i) => (i ? path.lineTo(...p) : path.moveTo(...p)));
+    this.g.setLineDash(dash);
+    if (dash.length) (this.g.strokeStyle = colour), (this.g.lineWidth = width), this.g.stroke(path);
+    else glow(this.g, path, colour, width);
+    this.g.setLineDash([]);
+  }
+  mark([x, y], colour) {
+    this.g.save();
+    this.g.globalCompositeOperation = "lighter";
+    spark(this.g, x, y, 3, colour);
+    this.g.restore();
+  }
+  // A bar made of threads. Upright bars brighten towards their height, flat ones
+  // towards their length.
+  bar(x, y, w, h, colour, light = 1, flat = false) {
+    if (w <= 0 || h <= 0) return;
+    const g = this.g, ink = flat ? g.createLinearGradient(x, 0, x + w, 0) : g.createLinearGradient(0, y + h, 0, y), n = Math.max(2, Math.round((flat ? h : w) / 3.2));
+    ink.addColorStop(0, fade(colour, 0.12));
+    ink.addColorStop(1, fade(colour, 0.85));
+    g.save();
+    g.globalCompositeOperation = "lighter";
+    g.globalAlpha = light;
+    g.fillStyle = fade(colour, 0.07);
+    g.fillRect(x, y, w, h);
+    g.strokeStyle = ink;
+    g.lineWidth = 0.9;
+    g.beginPath();
+    for (let k = 0; k < n; k++) {
+      const at = (k + 0.5) / n;
+      if (flat) g.moveTo(x, y + h * at), g.lineTo(x + w, y + h * at);
+      else g.moveTo(x + w * at, y + h), g.lineTo(x + w * at, y);
+    }
+    g.stroke();
+    g.restore();
+    const cap = new Path2D();
+    if (flat) cap.moveTo(x + w, y), cap.lineTo(x + w, y + h);
+    else cap.moveTo(x, y), cap.lineTo(x + w, y);
+    glow(g, cap, colour, 1.3, light);
+  }
+  // A label with a dark edge so that it reads over a line.
+  tag(s, x, y, colour, align) {
+    const g = this.g;
+    g.textAlign = align;
+    g.lineWidth = 4;
+    g.strokeStyle = "#05070b";
+    g.strokeText(s, x, y);
+    this.text(s, x, y, colour, align);
+  }
+  scale(maxX, maxY) {
+    const b = this.box;
+    return [(v) => b.l + (v / maxX) * (b.r - b.l), (v) => b.b - (v / maxY) * (b.b - b.t)];
+  }
+
+  reach({ curves, t, total, span, unit = "handshakes", hold = false }) {
+    this.begin();
+    const [x, y] = this.scale(span, total), every = span > 14 ? 5 : span > 7 ? 2 : 1, ticks = [];
+    for (let i = 0; i < span - every * 0.6; i += every) ticks.push(i);
+    this.axes(x, y, [...ticks, span], [[0, "0"], [total / 2, String(total / 2)], [total, String(total)]], unit);
+    for (const c of curves) {
+      const upto = c.whole ? c.reach.length - 1 : Math.min(c.reach.length - 1, t), points = [];
+      for (let i = 0; i <= Math.floor(upto); i++) points.push([x(i), y(c.reach[i])]);
+      const f = upto - Math.floor(upto), i = Math.floor(upto);
+      if (hold && t > upto) points.push([x(t), y(c.reach[i])]);
+      else if (f > 0) points.push([x(upto), y(c.reach[i] + (c.reach[i + 1] - c.reach[i]) * f)]);
+      if (c.whole && c.reach.length - 1 < span) points.push([x(span), y(c.reach[c.reach.length - 1])]);
+      this.line(points, c.colour, c.whole ? 1 : 1.5, c.whole ? [4, 4] : []);
+      if (!c.whole) this.mark(points[points.length - 1], c.colour);
+      if (c.name) {
+        const at = c.at ?? points.length - 1, p = points[Math.min(at, points.length - 1)], right = p[0] > this.box.w * 0.6, high = right && p[1] < this.box.t + 24;
+        this.tag(c.name, p[0] + (right ? -10 : 10), high ? p[1] + 38 : Math.max(this.box.t + 12, p[1] + (c.below ? 18 : c.above ? -10 : right ? 24 : 0)), c.colour, right ? "right" : "left");
+      }
+    }
+  }
+  // Average distance and closed share, each against its value with no long links.
+  collapse({ average, closed }, { upto = average.length - 1, now }) {
+    this.begin();
+    const last = average.length - 1, [x, y] = this.scale(last, 1.04);
+    this.axes(x, y, [0, 10, 20, 30, last].filter((v, i, a) => v < last - 3 || i === a.length - 1), [[0, "0"], [0.5, "50%"], [1, "100%"]], "long links");
+    const at = Math.min(last, upto), lines = [[closed, "#82a6ff", `Friends who are friends ${Math.round((now?.closed ?? closed[Math.floor(at)]) * 100)}%`], [average, "#e5bc6f", `Average distance ${say(now?.average ?? average[Math.floor(at)])}`]];
+    for (const [row, colour] of lines) {
+      if (upto < last) this.line(row.slice(0, Math.floor(at) + 1).map((v, i) => [x(i), y(v / row[0])]), colour);
+      else this.line(row.map((v, i) => [x(i), y(v / row[0])]), colour);
+    }
+    let above = 0;
+    const k = now ? Math.min(last, now.long) : Math.floor(at);
+    lines.forEach(([row, colour, name], i) => {
+      const v = now ? (i ? now.average : now.closed) : row[k], p = [x(k), Math.max(this.box.t, y(v / row[0]))], right = p[0] > this.box.w * 0.55;
+      this.mark(p, colour);
+      // Distance is written under the other line's label, so the two never touch.
+      // Where the falling line runs on past the mark, the label also clears the line.
+      const later = i && upto === last && !right ? y(row[Math.min(last, k + 14)] / row[0]) + 16 : 0, at = Math.max(p[1] + 18, above + 17, later);
+      above = at;
+      this.tag(name, p[0] + (right ? -10 : 11), at, colour, right ? "right" : "left");
+    });
+  }
+  cut(runs, t) {
+    this.begin();
+    const n = runs[0].limit, total = runs[0].net.n, [x, y] = this.scale(n, total * 1.04);
+    this.axes(x, y, [0, 10, 20, 30, 40].filter((v) => v <= n), [[0, "0"], [90, "90"], [180, "180"]], "links cut");
+    runs.forEach((r, i) => {
+      const at = Math.min(n, Math.floor(t)), colour = ["#ffb652", "#82a6ff"][i], points = r.sizes.slice(0, at + 1).map((s, k) => [x(k), y(s[0])]);
+      this.line(points, colour);
+      this.mark(points[at], colour);
+      const right = at > n * 0.45;
+      const near = i ? at : Math.floor(at * 0.62);
+      if (at > 6) this.tag(["Fewest shared first", "Most shared first"][i], points[near][0] + (right ? -10 : 10), points[near][1] + (i ? 18 : 22), colour, right ? "right" : "left");
+    });
+  }
+  // How many friends the two ends of each link share.
+  shared(net) {
+    this.begin();
+    const count = Array.from({ length: 8 }, () => [0, 0]);
+    for (const l of net.links) count[Math.min(7, net.shared(l))][l.kind === "group" ? 0 : 1]++;
+    const top = Math.max(...count.map((c) => c[0] + c[1])), b = this.box, g = this.g, step = (b.r - b.l) / 8, y = (v) => b.b - (v / top) * (b.b - b.t - 14);
+    g.fillStyle = "#28303a";
+    g.fillRect(b.l, b.b, b.r - b.l, 1);
+    count.forEach(([inside, between], i) => {
+      const x = b.l + i * step + step * 0.16, w = step * 0.68;
+      this.bar(x, y(inside), w, b.b - y(inside), HUES[3]);
+      this.bar(x, y(inside + between), w, y(inside) - y(inside + between), HUES[0]);
+      this.text(String(inside + between), x + w / 2, y(inside + between) - 4, "#f0eee7", "center");
+      this.text(i === 7 ? (this.small ? "7+" : "7 or more") : String(i), x + w / 2, b.b + 15, "#aab5c1", "center");
+    });
+    if (count[0][1]) this.tag("Between groups", this.small ? b.l : b.l + step * 0.5, this.small ? b.t + 6 : y(count[0][0] + count[0][1]) - 19, "#e5bc6f", this.small ? "left" : "center");
+  }
+  // Handshakes on a scale where each mark is ten times the one before.
+  ruler() {
+    this.begin();
+    const b = this.box, g = this.g, l = 10, x = (v) => l + (Math.log10(v) / 9) * (b.r - l), y = b.b - 8;
+    g.fillStyle = "#4a5563";
+    g.fillRect(l, y, b.r - l, 1.5);
+    const names = ["1", "10", "100", "1,000", "", "", "1 million", "", "", "1 billion"];
+    names.forEach((s, i) => {
+      g.fillStyle = "#4a5563";
+      g.fillRect(x(10 ** i) - 0.5, y - 5, 1, 10);
+      if (s && !(this.small && i === 3)) this.text(s, x(10 ** i), b.b + 15, "#aab5c1", i === 0 ? "left" : i === 9 ? "right" : "center");
+    });
+    for (const [v, colour, name, align] of [[4.57, "#e5bc6f", this.small ? "Measured: 4.57" : "Facebook, estimated from its friendships: 4.57", "left"], [Runs.neighboursOnly(1.59e9), "#aab5c1", this.small ? "Neighbours only: 96 million" : "Neighbour links only, by the town’s arithmetic: about 96 million", "right"]]) {
+      const up = align === "left" ? b.t + 12 : b.t + (b.b - b.t) * 0.48;
+      const stem = new Path2D();
+      stem.moveTo(x(v), y);
+      stem.lineTo(x(v), up - 9);
+      glow(g, stem, colour, 1.2);
+      this.mark([x(v), y + 0.5], colour);
+      this.tag(name, x(v) + (align === "left" ? 9 : -9), up, colour, align);
+    }
+  }
+  bars(rows, max, format, room = 64) {
+    this.begin();
+    const b = this.box, g = this.g, high = (b.b + 14 - b.t) / rows.length, l = this.small ? 92 : 150;
+    rows.forEach(([name, value, colour], i) => {
+      const y = b.t - 6 + i * high, w = Math.max(1.5, (value / max) * (b.r - l - room));
+      this.text(name, l - 10, y + high * 0.5 + 4, "#c6d0db", "right");
+      this.bar(l, y + high * 0.2, w, high * 0.6, colour, 1, true);
+      this.text(format(value, i), l + w + 8, y + high * 0.5 + 4, colour);
+    });
+  }
+  // The load on each link as it was cut.
+  busy(run, t) {
+    this.begin();
+    const b = this.box, g = this.g, step = (b.r - b.l) / run.limit, top = Math.max(...run.load), y = (v) => b.b - (v / top) * (b.b - b.t - 14);
+    run.load.forEach((v, i) => {
+      const x = b.l + i * step + step * 0.15, done = i < Math.floor(t + 1e-6), next = i === Math.floor(t + 1e-6);
+      this.bar(x, y(v), step * 0.7, b.b - y(v), HUES[0], done ? 1 : next ? 0.5 : 0.14);
+      if (done) this.text(String(Math.round(v)), x + step * 0.35, y(v) - 4, "#f0eee7", "center");
+      this.text(String(i + 1), x + step * 0.35, b.b + 15, "#aab5c1", "center");
+    });
+  }
+}
+</script>
+    <script>"use strict";
+const $ = (id) => document.getElementById(id);
+const icons = {
+  info: "M12 11v6 M12 7v.5 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+  pause: "M9 5v14M15 5v14",
+  play: "M7 4l13 8-13 8z",
+  step: "M5 5l11 7-11 7zM19 5v14",
+  reset: "M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  expand: "M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6",
+  collapse: "M9 3v6H3m12-6v6h6m0 6h-6v6M3 15h6v6",
+  left: "M20 12H4m7 7-7-7 7-7",
+  right: "M4 12h16m-7 7 7-7-7-7",
+  trails: "M3 9c5 0 5-5 10-5h8M3 14c6 0 6-5 11-5h7M3 19c7 0 7-5 12-5h6",
+  close: "M5 5l14 14M19 5 5 19",
+};
+const icon = (name) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${["play", "step"].includes(name) ? "currentColor" : "none"}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${name === "pause" ? 3.5 : 1.7}"><path d="${icons[name]}"/></svg>`;
+document.querySelectorAll("[data-icon]").forEach((b) => {
+  b.insertAdjacentHTML("afterbegin", icon(b.dataset.icon));
+  if (b.ariaLabel) b.title = b.ariaLabel;
+});
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const narrow = matchMedia("(max-width: 870px)");
+const stage = new Stage($("view"), $("figure"));
+const chart = new Chart($("chart"));
+const LETTERS = ["A", "B"];
+
+let mode = null, sceneKey = "near", scene = scenes.near;
+// What is on the stage: a pass (a message in one network), or a run of cuts or
+// additions, or a world with a drawing of its own.
+let net, pass = null, run = null, world = null, time = 0, limit = 1;
+let ends = [21, 122], picking = null, tool = "pick", cursor = null, note = "";
+let chapter = 0, partIndex = 0, waiting = false, guess = null;
+let since = 0; // seconds since the run on the stage finished
+let playing = !reduced.matches, frameId = 0, shown = -1, previous = 0, lastText = 0;
+// Experiment keeps its own settings between visits.
+const usual = { groups: 20, long: 5, share: 70, need: 1, seed: 8 };
+const lab = { ...usual };
+let baseline = null; // the reach curve of the town with no long links
+
+const colourOf = (i) => {
+  if (!scene.club) return undefined;
+  if (!scene.split) return INK.brass;
+  if (run.pieces.sizes.length === 1) return INK.brass;
+  return run.pieces.piece[i] === run.pieces.piece[0] ? HUES[0] : HUES[3];
+};
+const longCount = () => net.links.filter((l) => l.kind === "long").length;
+const isTap = () => !world && !scene.split && !scene.grow && scene.focus === undefined;
+
+// `was` is the time of the last picture and `dt` the seconds since; both are 0 when still.
+function paint(was = time, dt = 0) {
+  stage.fit();
+  stage.clear();
+  if (world) {
+    if (world.spots) stage.ground(world.spots(stage), 0.8);
+    else if (sceneKey === "facebook" || sceneKey === "three" || sceneKey === "jobs") stage.ground([stage.place(stageGhost(), stage.rect)], 0.5);
+    world.draw(stage, time, was, dt, since);
+  } else {
+    const rect = scene.focus === undefined ? stage.rect : closeUp(scene.focus);
+    stage.ground([stage.place(net, rect)], scene.focus === undefined ? 1 : 0.6);
+    const done = pass && pass.b !== null && pass.chain && time >= pass.apart, pins = [];
+    if (scene.split) pins.push([0, "Instructor"], [33, "Administrator"], ...(time >= limit ? [[2, "Member 3"]] : []));
+    else if (pass && !scene.lit) {
+      pins.push([pass.a, "A"]);
+      if (pass.b !== null) pins.push([pass.b, done ? `B: ${count(pass.apart, "handshake")}` : "B"]);
+    }
+    if (picking !== null) pins.push([picking, tool === "add" ? "From here" : "A"]);
+    if (cursor !== null && document.activeElement === $("view")) pins.push([cursor, "Press Enter"]);
+    const next = run && scene.split && run.order[run.done];
+    stage.town(net, {
+      t: time,
+      was,
+      dt,
+      since,
+      pace: scene.pace * 1.2,
+      end: limit,
+      when: pass?.when,
+      lit: scene.lit || !!run || picking !== null,
+      show: scene.show,
+      focus: scene.focus,
+      colour: scene.club ? colourOf : null,
+      chain: done && !scene.lit && picking === null ? pass.chain : null,
+      mark: next || null,
+      small: scene.focus === undefined ? 1 : 0.6,
+      pins,
+    }, rect);
+  }
+  strip();
+}
+// A rectangle that puts one group in the middle of the figure, several times larger.
+function closeUp(k) {
+  const r = stage.rect, big = { x: r.x, y: r.y, w: r.w * 3.7, h: r.h * 3.7 }, c = stage.place(net, big).centres[k];
+  return { ...big, x: r.x + r.x + r.w / 2 - c.x, y: r.y + r.y + r.h * 0.56 - c.y };
+}
+let ghostTown = null;
+const stageGhost = () => (ghostTown ||= Network.town());
+
+function strip() {
+  const c = scene.chart;
+  if (c === "reach") {
+    const own = { reach: pass.reach, colour: "#e5bc6f", name: `${pass.reached(time)} people have it` };
+    const curves = [own];
+    if (baseline && !scene.club && sceneKey !== "near") curves.unshift({ reach: baseline, colour: "#8b98a7", whole: true, name: chart.small ? "" : "Only neighbours", at: 15, below: true });
+    chart.reach({ curves, t: time, total: net.n, span: scene.club ? Math.max(6, pass.last) : Math.max(26, pass.last) });
+  } else if (c === "collapse") {
+    const town = mode === "experiment" ? { groups: lab.groups, share: lab.share / 100, seed: lab.seed } : {}, most = mode === "experiment" ? 60 : 40;
+    const now = scene.grow ? null : { long: longCount(), average: pass.average, closed: pass.closed };
+    chart.collapse(Runs.collapse(town, most), scene.grow ? { upto: Math.floor(time + 1e-6) } : { now });
+  } else if (c === "cut") chart.cut(world.runs, time);
+  else if (c === "shared") chart.shared(net);
+  else if (c === "ruler") chart.ruler();
+  else if (c === "busy") chart.busy(run, time);
+  else if (c === "closed")
+    chart.bars([["Film actors", 0.79, "#e5bc6f"], ["Power grid", 0.08, "#e5bc6f"], [chart.small ? "Worm" : "Worm’s nerve cells", 0.28, "#e5bc6f"]], 0.79, (v, i) => [chart.small ? "79%" : "79% (random: 0.03%)", chart.small ? "8%" : "8% (random: 0.5%)", chart.small ? "28%" : "28% (random: 5%)"][i], chart.small ? 44 : 140);
+  else if (c === "jobs") chart.bars(world.rows.map(([name, , share], i) => [name, share, ["#82a6ff", "#e5bc6f", "#54e5c4"][i]]), 60, (v) => v + "%");
+  else if (c === "habits") {
+    const [a, b] = world.runs;
+    chart.reach({ curves: [{ reach: a.reach, colour: "#ffb652", name: "Wide joins", above: true }, { reach: b.reach, colour: "#82a6ff", name: time >= 5 ? "Long links" : "", above: true }], t: time, total: 180, span: world.limit, unit: "rounds", hold: true });
+  }
+}
+// What the strip under the figure is called, and how to read it.
+const strips = {
+  reach: ["People the message has reached", "Counted after each handshake."],
+  collapse: ["What long links change", "Both lines start at 100%, the town with none."],
+  cut: ["People in the largest piece", "180 means the town is whole."],
+  shared: ["Friends the two ends of a link share", "Height is the number of links. Brass: links between groups."],
+  ruler: ["Handshakes between an average pair", "In 1.59 billion people. Each mark is ten times the last."],
+  closed: ["Friends who are friends", "Of all pairs of neighbours a point has, the share that are linked too."],
+  busy: ["Shortest chains using each link", "Counted just before it is cut, out of 561 pairs of members."],
+  jobs: ["How often they see the contact", "Share of 54 people."],
+  habits: ["People who have joined in", "Counted after each round."],
+};
+
+const cells = [...document.querySelectorAll(".metrics div")];
+const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const percent = (v) => Math.round(v * 100) + "%";
+function measures() {
+  if (world) return world.measures(time);
+  if (scene.split) return [["Links cut", `${run.done} of 11`], ["Pieces", String(run.pieces.sizes.length)], ["Largest piece", `${run.pieces.sizes[0]} of 34`], ["Misplaced", time >= limit ? "1 of 34" : "not split yet"]];
+  if (scene.grow) {
+    const c = Runs.collapse(), k = run.done;
+    return [["Long links", String(k)], ["Average handshakes", c.average[k].toFixed(1)], ["Friends are friends", percent(c.closed[k])], ["All links", String(net.links.length)]];
+  }
+  const whole = pass.largest === net.n;
+  return [
+    ["A to B handshakes", pass.b === null ? "none picked" : pass.apart < 0 ? "no chain" : String(pass.apart)],
+    ["Average handshakes", pass.average.toFixed(scene.tap || mode === "experiment" ? 2 : 1)],
+    ["Friends are friends", percent(pass.closed)],
+    whole ? ["Links", String(net.links.length)] : ["Largest piece", `${pass.largest} of ${net.n}`],
+  ];
+}
+function numbers() {
+  lastText = performance.now();
+  shown = time;
+  measures().forEach(([name, value], i) => {
+    cells[i].firstChild.textContent = name;
+    cells[i].lastChild.textContent = value;
+  });
+  const cuts = !!(run || sceneKey === "orders"), done = Math.floor(time + 1e-6);
+  $("clockname").textContent = scene.lit && !run ? "All links lit" : scene.grow ? "Added" : cuts ? "Cut" : sceneKey === "jobs" ? "Person" : sceneKey === "habits" ? "Round" : "Handshake";
+  $("clock").textContent = scene.lit && !run ? "" : String(done);
+  const list = measures().map((m) => m.join(": ")).join(". ");
+  $("description").textContent = `${world ? world.about : scene.club ? "A network of 34 people and their friendships." : `${net.n} people in ${net.groups} groups round a ring.`} ${list}.`;
+  if (time >= limit && guess !== null && !waiting) settle();
+}
+// The implication first, in its own line that stands out, then what supports it.
+function lead(id, point, text) {
+  $(id).replaceChildren(Object.assign(document.createElement("b"), { className: "point", textContent: point }), " ", text);
+}
+// The answer to a prediction, once the run has finished.
+function settle() {
+  const l = lessons[chapter];
+  // On a phone the answer takes the place of the chapter's text, where it is in view.
+  const place = narrow.matches ? "storytext" : "answer";
+  if (narrow.matches) {
+    $("storytext").style.minHeight = $("storytext").offsetHeight + "px";
+    $("answer").textContent = "";
+  }
+  lead(place, l.donePoint, (guess ? `Your guess: ${guess.toLowerCase()}. ` : "") + l.done);
+}
+
+function advance(by) {
+  time = Math.min(limit, time + by);
+  if (run) run.to(time), (net = run.net);
+}
+function tick(now) {
+  const ms = Math.max(0, Math.min(60, now - previous));
+  previous = now;
+  const was = time, rate = Number($("rate").value), dt = (ms / 1000) * Math.max(0.5, Math.min(2, rate));
+  if (!waiting) advance((ms / 1000) * scene.pace * rate);
+  since = time >= limit ? since + dt : 0;
+  stage.pass(dt);
+  paint(was, dt);
+  // The counts stop with the run. The picture stays alive until it is paused.
+  if (time !== shown && (time >= limit || now - lastText > 90)) numbers();
+  frameId = playing ? requestAnimationFrame(tick) : 0;
+}
+function play(on) {
+  playing = on;
+  const b = $("pause"), done = time >= limit;
+  b.innerHTML = icon(on ? "pause" : "play");
+  b.title = on ? "Pause" : done ? "Run it again" : "Play";
+  b.setAttribute("aria-label", b.title);
+  cancelAnimationFrame(frameId);
+  previous = performance.now();
+  paint();
+  numbers();
+  if (on) frameId = requestAnimationFrame(tick);
+}
+// Every scene that opens starts by itself, unless motion is reduced; then it opens finished.
+const start = () => {
+  if (reduced.matches && !waiting) advance(limit);
+  play(!reduced.matches);
+};
+function open(key, custom = null) {
+  sceneKey = key;
+  scene = custom || scenes[key];
+  time = since = 0;
+  stage.wipe();
+  pass = run = world = null;
+  picking = cursor = null;
+  tool = scene.tap || (mode === "experiment" ? $("tools").querySelector("[aria-pressed=true]").dataset.tool : "pick");
+  baseline ||= new Runs.Pass(Runs.build({ long: 0 }), ...Runs.FAR).reach;
+  if (scene.world) {
+    world = new worlds[scene.world]();
+    limit = world.limit;
+    net = world.runs ? world.runs[0].net : stageGhost();
+  } else if (scene.grow || scene.split) {
+    run = scene.split ? Runs.split() : new Runs.Grow(scene.long);
+    net = run.net;
+    limit = run.limit;
+  } else {
+    net = Runs.build(scene);
+    ends = scene.club ? [0, 33] : scene.ends || Runs.FAR;
+    restart(scene.need);
+  }
+  $("figure").classList.toggle("own", !!world);
+  $("taphint").hidden = !isTap();
+  $("taphint").lastChild.textContent = scene.tap === "cut" ? "Tap a link to cut it" : tool === "add" ? "Tap two people to link them" : tool === "cut" ? "Tap a link to cut it" : "Tap two people";
+  const [name, hint] = strips[scene.chart];
+  $("charttitle").textContent = name;
+  $("charthint").textContent = hint;
+  $("view").setAttribute("aria-label", (world ? world.about : "People standing in groups, joined by links.") + (isTap() ? " Arrow keys choose a person, Enter picks them." : ""));
+  start();
+}
+function restart(need = 1) {
+  pass = new Runs.Pass(net, ends[0], need > 1 ? null : ends[1], need);
+  limit = pass.b !== null && pass.apart > 0 ? pass.last : pass.limit;
+  if (scene.lit) limit = 1;
+  since = 0;
+  time = scene.lit ? 1 : 0;
+}
+
+let again = () => {};
+$("reset").onclick = () => again();
+$("pause").onclick = () => {
+  if (waiting) return decide("");
+  if (playing) return play(false);
+  // A scene with every link lit has nothing to play until a message is sent.
+  if (scene.lit) {
+    scene = { ...scene, lit: false };
+    restart();
+    return play(true);
+  }
+  if (time >= limit) return scene.world || run ? replay() : ((time = since = 0), play(true));
+  play(true);
+};
+function replay() {
+  const kept = guess;
+  open(sceneKey, sceneKey === "custom" ? scene : null);
+  guess = kept;
+  if (reduced.matches) return;
+  play(true);
+}
+$("step").onclick = () => {
+  if (waiting) return decide("");
+  play(false);
+  advance(Math.floor(time + 1e-6) + 1 - time);
+  play(false);
+};
+$("trails").onclick = () => {
+  stage.trails = !stage.trails;
+  $("trails").setAttribute("aria-pressed", String(stage.trails));
+  if (!stage.trails) stage.wipe();
+  if (!playing) paint();
+};
+$("export").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `small-world-networks-${sceneKey}-${Math.floor(time)}.png`;
+  a.href = $("view").toDataURL();
+  a.click();
+};
+
+// Tapping: two people for a chain or a new link, or a link to cut.
+function tapped(i) {
+  if (picking === null) {
+    picking = i;
+    time = limit;
+    announce(tool === "add" ? "Now tap the person at the other end." : "Now tap a second person, B.");
+    return play(false);
+  }
+  const from = picking;
+  picking = null;
+  if (from === i) return announce("That is the same person. Tap two different people."), play(false);
+  if (tool === "add") {
+    if (net.link(from, i)) return announce("Those two are friends already."), play(false);
+    const before = pass.average, lost = pass.lost;
+    net.add(from, i, net.group[from] === net.group[i] ? "group" : "long");
+    ends = lab.need === 1 ? ends : [from, null];
+    restart(lab.need);
+    report("Link added", before, lost);
+    return start();
+  }
+  ends = [from, i];
+  restart(mode === "experiment" ? lab.need : 1);
+  announce(pass.b === null ? "The message starts with A and three friends." : pass.apart < 0 ? "No chain of friends joins these two." : `The shortest chain from A to B is ${count(pass.apart, "handshake")}.`);
+  start();
+}
+function report(what, before, lost) {
+  const gone = pass.lost - lost, change = pass.average - before;
+  announce(
+    `${what}. ` +
+      (pass.lost ? `${pass.lost.toLocaleString("en")} pairs now have no chain at all.` : gone < 0 ? "Every pair has a chain again." : `The average pair goes from ${before.toFixed(3)} to ${pass.average.toFixed(3)} handshakes${Math.abs(change) < 0.0005 ? ", no change you can notice" : ""}.`),
+  );
+}
+function cutLink(l) {
+  const before = pass.average, lost = pass.lost, inside = l.kind === "group";
+  net.cut(l);
+  restart(mode === "experiment" ? lab.need : 1);
+  report(inside ? "Cut a link inside a group" : l.kind === "next" ? "Cut a link to the next group" : l.kind === "long" ? "Cut a long link" : "Cut a link", before, lost);
+  start();
+}
+function announce(text) {
+  note = text;
+  const to = mode === "experience" ? $("caption") : mode === "understand" ? $("prompt") : mode === "experiment" ? $("verdict") : $("partprompt");
+  to.textContent = text;
+}
+$("view").addEventListener("click", (e) => {
+  if (!isTap()) return;
+  const box = $("view").getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  if (tool === "cut") {
+    const l = stage.link(x, y, narrow.matches ? 20 : 14);
+    if (l) cutLink(l);
+    return;
+  }
+  const i = stage.person(x, y);
+  if (i !== null) tapped(i);
+});
+$("view").addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || !isTap()) return;
+  const box = $("view").getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  $("view").style.cursor = (tool === "cut" ? stage.link(x, y) : stage.person(x, y) !== null) ? "pointer" : "default";
+});
+$("view").addEventListener("keydown", (e) => {
+  if (!isTap()) return;
+  const size = net.size || 1, move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -size, ArrowDown: size }[e.key];
+  if (move) {
+    e.preventDefault();
+    cursor = cursor === null ? pass.a : (cursor + move + net.n) % net.n;
+    playing || paint();
+  } else if (e.key === "Enter" && cursor !== null) {
+    e.preventDefault();
+    const i = cursor;
+    if (tool !== "cut") return tapped(i);
+    // With the keyboard, cutting takes the chosen person's link with the fewest shared friends.
+    const l = [...net.near[i].values()].sort((a, b) => net.shared(a) - net.shared(b))[0];
+    if (l) cutLink(l);
+  }
+});
+$("view").addEventListener("blur", () => ((cursor = null), playing || paint()));
+
+function focusMode(on) {
+  document.body.classList.toggle("focus", on);
+  const b = $("expand");
+  b.innerHTML = icon(on ? "collapse" : "expand");
+  b.setAttribute("aria-pressed", String(on));
+  b.title = on ? "Exit focus view" : "Focus on the figure";
+  b.setAttribute("aria-label", b.title);
+  paint();
+}
+$("expand").onclick = () => focusMode(!document.body.classList.contains("focus"));
+document.addEventListener("keydown", (e) => {
+  if ($("notes").open) return;
+  if (e.key === "Escape") focusMode(false);
+  if (e.code === "Space" && [document.body, $("view")].includes(e.target)) {
+    e.preventDefault();
+    $("pause").click();
+  }
+});
+let resume = false;
+$("about").onclick = () => {
+  resume = playing;
+  play(false);
+  $("notes").showModal();
+};
+$("notes").onclose = () => resume && !reduced.matches && play(true);
+
+// Experience.
+function choose(key) {
+  lead("caption", captions[key].point, captions[key].text);
+  $("scene").textContent = scenes[key].name;
+  $("scenenote").textContent = scenes[key].note;
+  for (const b of $("samples").children) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+  open(key);
+  again = () => choose(key);
+}
+for (const key of opening) {
+  const b = document.createElement("button"), c = document.createElement("canvas");
+  b.dataset.key = key;
+  c.setAttribute("aria-hidden", "true");
+  b.title = scenes[key].name;
+  b.setAttribute("aria-label", `${scenes[key].name}: ${scenes[key].note}`);
+  b.append(c);
+  b.onclick = () => choose(key);
+  $("samples").append(b);
+  thumbnail(c, scenes[key]);
+}
+// A still of the scene itself, drawn small by the same code.
+function thumbnail(c, s) {
+  const small = new Stage(c, c), n = Runs.build(s), rect = { x: 0, y: 0, w: 132, h: 92 };
+  small.size(132, 92, 2, rect);
+  small.clear();
+  small.ground([small.place(n, rect)], 0.6);
+  small.town(n, { lit: true, bare: true, colour: s.club ? () => INK.brass : null });
+}
+
+// Understand.
+function lesson() {
+  const l = lessons[chapter], last = chapter === lessons.length - 1;
+  $("chapter").textContent = `Chapter ${chapter + 1} of ${lessons.length}`;
+  $("storytitle").textContent = l.title;
+  $("storypoint").textContent = l.point || "";
+  $("storypoint").hidden = !l.point;
+  $("storytext").style.minHeight = "";
+  $("storytext").textContent = l.text;
+  $("prompt").textContent = l.prompt;
+  $("predict").hidden = !l.ask;
+  $("answer").textContent = "";
+  guess = null;
+  waiting = !!l.ask;
+  if (l.ask) {
+    $("ask").textContent = l.ask;
+    $("guesses").replaceChildren(
+      ...l.options.map((o) => {
+        const b = Object.assign(document.createElement("button"), { textContent: o, onclick: () => decide(o) });
+        b.dataset.guess = o;
+        b.setAttribute("aria-pressed", "false");
+        return b;
+      }),
+    );
+  }
+  $("actions").hidden = !l.actions;
+  $("actions").replaceChildren(...(l.actions || []).map(([name, what]) => Object.assign(document.createElement("button"), { textContent: name, onclick: () => act(what) })));
+  $("prev").disabled = chapter === 0;
+  $("next").innerHTML = (last ? "Experiment" : "Next chapter") + icon("right");
+  open(l.key);
+  again = lesson;
+}
+// Chapter 6: cut a typical link of one kind. The middle one by effect, so that the
+// result is neither the best case nor the worst.
+function act(what) {
+  if (what === "back") return lesson();
+  const from = pass.average, all = net.links.filter((l) => l.kind === what);
+  if (!all.length) return announce("No long links are left. Put them back to try again.");
+  const load = net.traffic(), sorted = all.sort((a, b) => load.get(a) - load.get(b));
+  cutLink(sorted[Math.floor(sorted.length / 2)]);
+  return from;
+}
+// A guess locks in, the run starts, and the answer appears when it ends.
+function decide(value) {
+  waiting = false;
+  guess = value;
+  for (const b of $("guesses").children) {
+    b.disabled = true;
+    b.setAttribute("aria-pressed", String(b.dataset.guess === value));
+  }
+  $("prompt").textContent = lessons[chapter].prompt.replace("Make a guess first. Then watch", "Watch");
+  $("answer").textContent = value ? "Locked in. Watch the figure and the chart." : "Running without a guess.";
+  start();
+}
+
+// Implications.
+function part() {
+  const p = parts[partIndex], last = partIndex === parts.length - 1;
+  $("part").textContent = `Part ${partIndex + 1} of ${parts.length}`;
+  $("parttitle").textContent = p.title;
+  $("partpoint").textContent = p.point;
+  $("parttext").textContent = p.text;
+  $("evidencelabel").textContent = p.label;
+  $("evidencetext").textContent = p.evidence;
+  $("evidence").open = false;
+  $("sources").replaceChildren(
+    ...p.sources.map(([label, href]) => Object.assign(document.createElement("a"), { href, target: "_blank", rel: "noopener noreferrer", textContent: label })),
+  );
+  $("partprompt").textContent = p.prompt;
+  $("pprev").disabled = partIndex === 0;
+  $("pnext").innerHTML = (last ? "Experiment" : "Next part") + icon("right");
+  open(p.key);
+  again = part;
+}
+function toTop() {
+  if (narrow.matches) scrollTo({ top: 0 });
+}
+$("prev").onclick = () => (chapter--, lesson(), toTop());
+$("next").onclick = () => (chapter === lessons.length - 1 ? switchMode("experiment") : (chapter++, lesson()), toTop());
+$("pprev").onclick = () => (partIndex--, part(), toTop());
+$("pnext").onclick = () => (partIndex === parts.length - 1 ? switchMode("experiment") : (partIndex++, part()), toTop());
+
+// Experiment.
+const tools = {
+  pick: "Tap two people. The message goes from the first, A, to the second, B.",
+  add: "Tap two people to join them with a new link.",
+  cut: "Tap a link to cut it.",
+};
+function dials() {
+  for (const k of ["groups", "long", "share"]) $(k).value = lab[k];
+  $("need").value = lab.need;
+  $("groups-out").value = lab.groups;
+  $("long-out").value = lab.long;
+  $("share-out").value = lab.share + "%";
+}
+function experiment() {
+  dials();
+  waiting = false;
+  open("custom", {
+    town: { groups: lab.groups, share: lab.share / 100, seed: lab.seed },
+    long: lab.long,
+    need: lab.need,
+    ends: lab.groups === usual.groups ? Runs.FAR : [0, Math.floor(lab.groups / 2) * 9],
+    pace: 1.6,
+    chart: "collapse",
+  });
+  again = experiment;
+  announce(
+    lab.need > 1
+      ? `It starts with A and three friends. It reaches ${pass.reached(1e9)} of ${net.n} people.`
+      : `${net.n} people, ${net.links.length} links. ${tools[tool]}`,
+  );
+}
+for (const k of ["groups", "long", "share"]) $(k).oninput = (e) => ((lab[k] = e.target.valueAsNumber), experiment());
+$("need").onchange = (e) => ((lab.need = Number(e.target.value)), experiment());
+$("canonical").onclick = () => (Object.assign(lab, usual), experiment());
+$("another").onclick = () => (lab.seed++, experiment());
+for (const b of $("tools").children)
+  b.onclick = () => {
+    for (const o of $("tools").children) o.setAttribute("aria-pressed", String(o === b));
+    tool = b.dataset.tool;
+    picking = null;
+    announce(tools[tool]);
+    $("taphint").lastChild.textContent = tool === "cut" ? "Tap a link to cut it" : tool === "add" ? "Tap two people to link them" : "Tap two people";
+    playing || paint();
+  };
+for (const [id, weakest] of [["cutweak", true], ["cutstrong", false]])
+  $(id).onclick = () => {
+    const lost = pass.lost, before = pass.average;
+    for (const l of Network.byOverlap(net, weakest, lab.seed).slice(0, 10)) net.cut(l);
+    restart(lab.need);
+    report(weakest ? "Cut the ten links with the fewest shared friends" : "Cut the ten links with the most shared friends", before, lost);
+    if (pass.largest < net.n) announce(`${note} The largest piece has ${pass.largest} of ${net.n} people.`);
+    start();
+  };
+
+function switchMode(next) {
+  if (next === mode) return;
+  mode = next;
+  waiting = false;
+  guess = null;
+  document.body.dataset.at = mode;
+  for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== mode;
+  ({ experience: () => choose(opening.includes(sceneKey) ? sceneKey : "near"), understand: lesson, implications: part, experiment })[mode]();
+}
+for (const b of document.querySelectorAll("[data-mode]")) b.onclick = () => switchMode(b.dataset.mode);
+new ResizeObserver(() => net && !playing && paint()).observe($("figure"));
+addEventListener("resize", () => net && !playing && paint());
+reduced.addEventListener("change", (e) => e.matches && play(false));
+switchMode("experience");
+</script>
+  </body>
+</html>
