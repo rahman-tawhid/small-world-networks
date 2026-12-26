@@ -35,10 +35,12 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --g: clamp(22px, 4.4vw, 94px);
 }
+/* The page's two base colours are written out here: now and then WebKit reports one that
+   comes from a variable as missing. It draws it correctly, but the contrast check fails. */
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+  background: #05070b;
+  color: #f0eee7;
   font: 15px/1.45 var(--sans);
   font-variant-numeric: tabular-nums;
 }
@@ -230,6 +232,10 @@ h2 {
 }
 .row {
   gap: 10px;
+}
+#onward {
+  align-self: flex-start;
+  min-height: 44px;
 }
 #prev,
 #pprev {
@@ -807,6 +813,42 @@ article p {
     font-size: 14px;
     gap: 10px;
   }
+  #onward {
+    order: 5;
+    margin: 0 var(--g) 12px;
+  }
+  /* Where the reader cuts links, the buttons and the result come straight after the
+     title, next to the figure and chart they change. */
+  #understand:has(#actions:not([hidden])) .lead {
+    display: contents;
+  }
+  #understand:has(#actions:not([hidden])) #actions {
+    gap: 6px;
+    order: 1;
+  }
+  #understand:has(#actions:not([hidden])) #prompt {
+    order: 2;
+    min-height: 4.5em;
+  }
+  #understand:has(#actions:not([hidden])) :is(#storypoint, #storytext) {
+    order: 3;
+    margin-bottom: 0;
+  }
+  #understand:has(#actions:not([hidden])) .row {
+    order: 4;
+  }
+  #actions button {
+    padding-inline: 11px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  input[type="range"],
+  .pairs button,
+  #tools button,
+  #canonical,
+  label select {
+    min-height: 44px;
+  }
   /* At least a screen tall, so Next sits at the same place in every step. */
   #understand,
   #implications {
@@ -965,6 +1007,7 @@ article p {
           <p id="scenenote"></p>
         </div>
         <p id="caption" class="prompt" aria-live="polite"></p>
+        <button id="onward" class="primary">See why it works</button>
       </section>
       <section id="understand" class="panel" data-panel="understand" hidden aria-label="Understand">
         <div class="lead" aria-live="polite">
@@ -1082,20 +1125,29 @@ article p {
         <p>
           L is the average shortest path over all pairs and C is the clustering coefficient. A small world has L close to that
           of a random network with the same number of people and links, and C far above it. With twenty long links this town
-          has L = 5.37 and C = 0.60. The same number of links at random gives L = 3.16 and C = 0.03. In a ring with links to
-          the next group only, L grows in proportion to the number of groups. With a fixed share of long links it grows with
-          the logarithm (<a href="https://arxiv.org/abs/cond-mat/9903357" target="_blank" rel="noopener noreferrer">Newman and Watts, 1999</a>).
+          has L = 5.37 and C = 0.60. The same number of links at random gives L = 3.16 and C = 0.03. In a ring of G
+          groups with links to the next group only, L is about 0.543 × G. With one long link for each group it is about
+          0.9 + 1.1 × log₂ G once the town is large. Growth in proportion becomes growth with the logarithm (<a href="https://arxiv.org/abs/cond-mat/9903357" target="_blank" rel="noopener noreferrer">Newman and Watts, 1999</a>).
         </p>
-        <h3>The 96 million</h3>
+        <h3>The 96 million and the 31</h3>
         <p>
           In towns of 40 and 120 groups with no long links, each added group adds 0.543 handshakes to the average. Carried on to
-          1.59 billion people in groups of nine, that is about 96 million. It is an estimate for an imaginary world, given for scale.
+          1.59 billion people in groups of nine, that is about 96 million. With one long link for each group, every doubling of the town
+          adds about 1.1 handshakes. This is measured up to 1.5 million people and carried on, which gives about 31. Both are estimates for an
+          imaginary world. A ring is the slowest shape a town can have. The same groups laid out on a square map, each linked
+          to four neighbours, are about 11,000 handshakes apart.
         </p>
         <h3>Weak ties and shared friends</h3>
         <p>
           Granovetter’s strength of a tie combines time, emotion, intimacy and favours. This page has no such measure. It uses
           shared friends, which the phone study finds goes together with time spent talking. For the cutting test, links are
           ordered by shared friends divided by all friends of the pair, as in that study. Ties in that order are broken by a fixed shuffle.
+        </p>
+        <h3>News and habits</h3>
+        <p>
+          Both towns have 659 links. On the left each pair of neighbouring groups has eight links, on the right the 140 extra
+          links are long ones. The habit starts with one person and three friends. Fewer than six links between neighbours stop it on
+          the left too. In 40 pairs of towns it reaches everyone on the left in 36 and on the right in 5.
         </p>
         <h3>The karate club</h3>
         <p>
@@ -1394,7 +1446,6 @@ article p {
       this.apart = b === null ? null : this.chain ? this.chain.length - 1 : -1;
       const d = net.distances();
       this.average = d.average;
-      this.far = d.far;
       this.lost = d.lost;
       this.closed = net.clustering();
       this.largest = net.pieces().sizes[0];
@@ -1471,8 +1522,16 @@ article p {
   function collapse(town = {}, count = 40) {
     const key = JSON.stringify(town) + count;
     if (!curves.has(key)) {
-      const net = Network.town(town), links = Network.longLinks(net, count, net.seed), average = [net.distances().average], closed = [net.clustering()];
-      for (const l of links) net.add(...l, "long"), average.push(net.distances().average), closed.push(net.clustering());
+      const net = Network.town(town), n = net.n, links = Network.longLinks(net, count, net.seed), d = Array.from({ length: n }, (_, i) => net.from(i));
+      const mean = () => d.reduce((s, row) => row.reduce((a, v) => a + v, s), 0) / (n * (n - 1)), average = [mean()], closed = [net.clustering()];
+      for (const [a, b] of links) {
+        // A new link changes a distance only where the way through it is shorter.
+        const da = d[a].slice(), db = d[b].slice();
+        for (let i = 0; i < n; i++) for (let j = 0, row = d[i]; j < n; j++) row[j] = Math.min(row[j], da[i] + 1 + db[j], db[i] + 1 + da[j]);
+        net.add(a, b, "long");
+        average.push(mean());
+        closed.push(net.clustering());
+      }
       if (curves.size > 40) curves.clear();
       curves.set(key, { average, closed });
     }
@@ -1486,7 +1545,11 @@ article p {
   }
   const PER_GROUP = 0.543; // slope(), checked in test/network.test.js
   const neighboursOnly = (people) => (people / 9) * PER_GROUP;
-  return { FAR, CUTS, WIDE, build, Pass, Grow, Cut, orders, split, habits, collapse, slope, neighboursOnly, circle };
+  // The same ring with one long link for each group: the average grows by a fixed amount
+  // each time the town doubles. Checked up to 163,840 groups in test/scale.cjs.
+  const PER_DOUBLING = 1.11, AT_ONE = 0.88;
+  const oneLongEach = (people) => AT_ONE + PER_DOUBLING * Math.log2(people / 9);
+  return { oneLongEach, FAR, CUTS, WIDE, build, Pass, Grow, Cut, orders, split, habits, collapse, slope, neighboursOnly, circle };
 });
 </script>
     <script>"use strict";
@@ -1507,7 +1570,7 @@ article p {
     twenty: { name: "Twenty long links", note: "4 percent more links", long: 20, pace: 1.2, chart: "reach" },
     mixed: { name: "Every link at random", note: "Same number of links, no groups", mixed: true, pace: 0.9, chart: "reach" },
     club: { name: "A real karate club", note: "34 people, 78 friendships", club: true, pace: 0.9, chart: "reach" },
-    group: { name: "One group", long: 0, focus: 5, ends: [46, 52], lit: true, pace: 1, chart: "shared" },
+    group: { name: "One group", long: 0, focus: 5, ends: [46, null], stop: 3, pace: 0.7, chart: "shared" },
     adding: { name: "Adding five", long: 5, grow: true, pace: 1, chart: "collapse" },
     growing: { name: "Adding twenty", long: 20, grow: true, pace: 2.2, chart: "collapse" },
     weak: { name: "The long links", long: 20, show: "long", lit: true, pace: 1, chart: "shared" },
@@ -1525,8 +1588,8 @@ article p {
   const opening = ["near", "five", "twenty", "mixed", "club"];
   const captions = {
     near: {
-      point: "With only neighbours to ask, the far side of town is 25 handshakes away.",
-      text: "180 people stand in 20 tight groups, each with one link to the next. The four colours only name the parts of town. Tap any two people to try another pair.",
+      point: "In a town of tight groups, two strangers can be 25 handshakes apart.",
+      text: "Among 1.59 billion people on Facebook the average is 4.57. The next towns show what closes most of the gap. This one has 180 people in 20 groups, each with one link to the next. Tap any two people.",
     },
     five: {
       point: "Five new links bring A and B from 25 handshakes to 11.",
@@ -1551,15 +1614,15 @@ article p {
       key: "near",
       title: "Count in handshakes",
       point: "The distance between two strangers is the number of friendships a message must cross.",
-      text: "Each friendship crossed is one handshake. Stanley Milgram’s experiment from the 1960s asks people to pass a folder towards a stranger through people they know. Of 217 folders that set off, 64 arrive, through 5.2 people on average. The lost ones leave the true number unknown. This town loses no messages, so we can count.",
+      text: "Each friendship crossed is one handshake. Stanley Milgram’s experiment from the 1960s asks people to pass a folder towards a stranger through people they know. Of 217 folders that set off, 64 arrive, through 5.2 people on average, which is 6.2 handshakes. The lost ones leave the true number unknown. This town loses no messages, so we can count.",
       prompt: "Watch the message leave A. Every round, each person who has it tells all their friends.",
     },
     {
       key: "group",
       title: "Friends of a friend are already friends",
       point: "A message inside a tight group keeps reaching people who already have it.",
-      text: "Two people with a friend in common tend to meet, so friendships close into triangles. In a study of 43,553 people at one university, the more friends two people share, the likelier they are to connect. That keeps groups tight, and it keeps news going round in circles.",
-      prompt: "Look at the lit group. Most links there join two people who share other friends.",
+      text: "Two people with a friend in common tend to meet, so friendships close into triangles. In a study of 43,553 people at one university, the more friends two people share, the likelier they are to connect. In this town, 64 percent of the pairs of friends a person has are friends too. So when all nine people here have told their friends, 8 tellings bring news and 38 are repeats.",
+      prompt: "Watch A’s message cross one group. The measures below count each telling and whether it is news.",
     },
     {
       key: "adding",
@@ -1575,21 +1638,21 @@ article p {
       key: "growing",
       title: "Distance falls first",
       point: "The first few long links do most of the work, and the groups stay tight.",
-      text: "One long link shortens the way for the two people who hold it, for their whole groups and for the groups next door. Twenty of them cut the average from 12.2 to 5.4. Of all pairs of friends a person has, 60 percent are still friends too, down from 64. Watts and Strogatz named this mix a small world in 1998.",
+      text: "The first long link replaces a long trip round the ring, for its two groups and for the groups next door. Later links shorten trips that are already short. Twenty of them cut the average from 12.2 to 5.4. Of all pairs of friends a person has, 60 percent are still friends too, down from 64. Watts and Strogatz named this mix a small world in 1998.",
       prompt: "Compare the two lines on the chart. Brass is distance and blue is how tight the groups are.",
     },
     {
       key: "weak",
-      title: "The long links are the weak ties",
-      point: "The people you know a little are your links to other groups.",
-      text: "Take the two ends of a long link and look for a friend they share. In this town there is none, for any of the twenty. A close friendship rarely stays like that, because close friends meet each other’s friends. So a link that bridges groups is nearly always a weak tie. The sociologist Mark Granovetter drew that conclusion in 1973.",
+      title: "Links between groups are weak ties",
+      point: "A link between groups is rarely a close friendship.",
+      text: "The two ends of a long link share no friend here, because the long links are dealt between far groups. The same is true of the twenty links to the next group. Real friendships seldom stay like that when they are close, because close friends meet each other’s friends. So a link that bridges groups is nearly always a weak tie, as the sociologist Mark Granovetter argues in 1973.",
       prompt: "Bright links are the long ones. They are 4 percent of all links. Of all the steps in all the shortest chains, 20 percent cross one.",
     },
     {
       key: "cutting",
       title: "Cut one yourself",
-      point: "Losing a long link costs far more than losing a link inside a group.",
-      text: "The town is back to five long links. Cut a link inside a group and the message goes round through another friend. Cut a long one and there is no friend to go round through. On average, losing a long link here adds 0.45 handshakes to every pair. Losing a link inside a group adds 0.005.",
+      point: "Losing a link between groups costs far more than losing one inside a group.",
+      text: "The town is back to five long links. Cut a link inside a group and the message goes round through another friend. Cut a long one and there is no friend to go round through. On average, losing a long link here adds 0.45 handshakes to the average pair, and losing a link to the next group adds 0.44. Losing a link inside a group adds 0.005.",
       actions: [["Cut one inside a group", "group"], ["Cut a long one", "long"], ["Put them back", "back"]],
       prompt: "Tap a link on the figure, or use the buttons, and watch the average.",
     },
@@ -1606,8 +1669,8 @@ article p {
     {
       key: "ruler",
       title: "How big the shortcut is",
-      point: "Links between far groups turn 96 million handshakes into fewer than five.",
-      text: "Stretch the town with no long links to 1.59 billion people, the number active on Facebook in early 2016. By the same arithmetic an average pair is about 96 million handshakes apart. Facebook’s researchers estimate the real figure from its friendships: 4.57.",
+      point: "One long link for each group turns 96 million handshakes into about 31.",
+      text: "Stretch this ring of groups to 1.59 billion people, the number active on Facebook in early 2016. With links to the next group only, an average pair is about 96 million handshakes apart. Give each group one long link, as in the town shown here, and it is about 31. Facebook’s researchers estimate 4.57 for its real friendships, where people have far more friends than the six they have here.",
       prompt: "On the chart, each mark is ten times the one before it.",
     },
   ];
@@ -1647,7 +1710,7 @@ article p {
       key: "split",
       title: "The club that split",
       point: "The busiest links can show where a group will split.",
-      text: "The karate club breaks in two after a quarrel between its instructor and its administrator. Cut the busiest link, the one most shortest chains cross, and count again. After eleven cuts the network falls into two halves. They match the sides people really take, with one member of 34 misplaced.",
+      text: "The karate club breaks in two after a quarrel between its instructor and its administrator. Cut the busiest link, the one most shortest chains cross, and count again. After eleven cuts the network falls into two halves. They match the two sides of the quarrel, with one member of 34 misplaced.",
       label: "What the method shows",
       evidence: "Michelle Girvan and Mark Newman published this test in 2002. It uses only who is friends with whom outside the club. The misplaced person is member 3, who has friends on both sides. One small club fits well, which does not prove that every group breaks along its bridges.",
       prompt: "Watch the brass link. It is the one about to be cut.",
@@ -1658,16 +1721,16 @@ article p {
       free: true,
       title: "Millions of phone calls",
       point: "The ties with the least talk hold a phone network together.",
-      text: "A 2007 study runs the same cutting test on 18 weeks of mobile phone calls between millions of people. Cut the ties with the least talk first and the network suddenly falls apart. Cut the ties with the most talk first and it only shrinks.",
+      text: "A 2007 study runs the same cutting test on 18 weeks of mobile phone calls between millions of people. Cut the ties with the least talk first and the network suddenly falls apart. Cut the ties with the most talk first and it only shrinks. That fall comes after about four fifths of the ties are gone. The small town here breaks much sooner.",
       label: "What the study measures",
-      evidence: "Jukka-Pekka Onnela and colleagues use records covering about 20 percent of one country’s population. They also find that two people who talk more share more friends, as Granovetter expects. The two towns shown here are the invented ones. The phone records are not public.",
+      evidence: "Jukka-Pekka Onnela’s team uses the records of about 20 percent of one country’s population. For about 95 percent of ties, more talk goes with more shared friends, as Granovetter expects. The two towns shown are the invented ones.",
       prompt: "Left: fewest shared friends cut first. Right: most shared cut first.",
       sources: [["Onnela and others, 2007", "https://doi.org/10.1073/pnas.0610245104"]],
     },
     {
       key: "jobs",
       title: "Who tells you about a job",
-      point: "Job news usually comes from someone you do not see often.",
+      point: "Most of these job leads come from people seen only now and then.",
       text: "Granovetter asks people who found work through a contact how often they see that person. Of 54, about 17 percent say often. For 56 percent it is occasionally, and for 28 percent rarely. Close friends mostly know what you know. A distant contact hears other news.",
       label: "The size and the limits",
       evidence: "This is a small sample from one Boston suburb. A 2022 study of more than 20 million LinkedIn users tests the idea with experiments. Counted by shared friends, moderately weak ties help people change jobs the most and the very weakest help less.",
@@ -1677,18 +1740,18 @@ article p {
     {
       key: "habits",
       title: "News travels, habits need company",
-      point: "Long links spread news. A habit can need wide links between neighbouring groups.",
-      text: "A habit often needs a nudge from more than one friend, so people here join in only after two friends have. With long links the habit stays in its first group. With wide joins it reaches everyone.",
+      point: "News crosses on one link. A habit that needs two friends can stop there.",
+      text: "Here people join in only after two friends have. With long links the habit stays in its first group. With wide joins between neighbours it reaches everyone.",
       label: "Has anyone tested this?",
-      evidence: "Damon Centola’s 2010 experiment places 1,528 volunteers in online networks. A health behaviour reaches 54 percent of people in tightly grouped networks and 38 percent in random ones. Later work finds this advantage only in some conditions.",
-      prompt: "Left: 140 extra links between neighbouring groups. Right: the same 140 as long links.",
-      sources: [["Centola, 2010", "https://doi.org/10.1126/science.1185231"], ["A 2024 theory paper on the limits", "https://arxiv.org/abs/2411.07907"]],
+      evidence: "The strict rule follows Centola and Macy’s 2007 model. In Damon Centola’s 2010 test with 1,528 people, a health habit reaches 54 percent in grouped networks and 38 in random ones. A 2025 study finds that when joining is partly chance, random links usually do as well or better.",
+      prompt: "Left: 140 extra links between neighbours. Right: the same 140 as long links.",
+      sources: [["Centola, 2010", "https://doi.org/10.1126/science.1185231"], ["Centola and Macy, 2007", "https://doi.org/10.1086/521848"], ["Wan and others, 2025", "https://arxiv.org/abs/2411.07907"]],
     },
     {
       key: "twenty",
       title: "Where the claim stops",
       point: "A short chain can exist without anyone being able to find it.",
-      text: "Most strangers have a short chain between them, but the person at the other end may still not help. In the folder study by Jeffrey Travers and Milgram, 71 percent of the folders that set off do not arrive. In real life links also form, fade and break, and this town leaves that out.",
+      text: "In the folder study by Jeffrey Travers and Milgram, 71 percent of the folders that set off do not arrive. Real links also form, fade and break, and this town leaves that out. Two questions still help with any network: how tight are its groups, and how many links join them?",
       label: "More reasons for care",
       evidence: "Judith Kleinfeld’s search of Milgram’s papers finds an earlier trial where 3 of 60 folders arrive, and starters who are not a fair sample of the public. Where data are good, as with Facebook, they cover one service.",
       prompt: "Open Experiment and build a town where strangers cannot reach each other.",
@@ -2543,11 +2606,11 @@ class Chart {
     }
   }
   // Average distance and closed share, each against its value with no long links.
-  collapse({ average, closed }, { upto = average.length - 1, now }) {
+  collapse({ average, closed }, { upto = average.length - 1, now, digits = 1 }) {
     this.begin();
     const last = average.length - 1, [x, y] = this.scale(last, 1.04);
     this.axes(x, y, [0, 10, 20, 30, last].filter((v, i, a) => v < last - 3 || i === a.length - 1), [[0, "0"], [0.5, "50%"], [1, "100%"]], "long links");
-    const at = Math.min(last, upto), lines = [[closed, "#82a6ff", `Friends who are friends ${Math.round((now?.closed ?? closed[Math.floor(at)]) * 100)}%`], [average, "#e5bc6f", `Average distance ${say(now?.average ?? average[Math.floor(at)])}`]];
+    const at = Math.min(last, upto), lines = [[closed, "#82a6ff", `Friends who are friends ${Math.round((now?.closed ?? closed[Math.floor(at)]) * 100)}%`], [average, "#e5bc6f", `${now?.lost ? "Joined pairs only" : "Average distance"} ${say(now?.average ?? average[Math.floor(at)], digits)}`]];
     for (const [row, colour] of lines) {
       if (upto < last) this.line(row.slice(0, Math.floor(at) + 1).map((v, i) => [x(i), y(v / row[0])]), colour);
       else this.line(row.map((v, i) => [x(i), y(v / row[0])]), colour);
@@ -2556,12 +2619,15 @@ class Chart {
     const k = now ? Math.min(last, now.long) : Math.floor(at);
     lines.forEach(([row, colour, name], i) => {
       const v = now ? (i ? now.average : now.closed) : row[k], p = [x(k), Math.max(this.box.t, y(v / row[0]))], right = p[0] > this.box.w * 0.55;
-      this.mark(p, colour);
+      // With the town in pieces the average leaves pairs out, so its mark goes grey.
+      const ink = i && now?.lost ? "#8b98a7" : colour;
+      this.mark(p, ink);
       // Distance is written under the other line's label, so the two never touch.
       // Where the falling line runs on past the mark, the label also clears the line.
-      const later = i && upto === last && !right ? y(row[Math.min(last, k + 14)] / row[0]) + 16 : 0, at = Math.max(p[1] + 18, above + 17, later);
+      const later = upto === last && !right ? y(row[Math.min(last, k + (i ? 14 : 26))] / row[0]) + 16 : 0, at = Math.min(this.box.b - 6, Math.max(p[1] + 18, above + 17, later));
       above = at;
-      this.tag(name, p[0] + (right ? -10 : 11), at, colour, right ? "right" : "left");
+      // Near the start the brass line falls steeply, so the first label begins past it.
+      this.tag(name, right ? p[0] - 10 : Math.max(p[0] + 11, i || upto < last ? 0 : x(last * 0.1)), at, ink, right ? "right" : "left");
     });
   }
   cut(runs, t) {
@@ -2592,7 +2658,7 @@ class Chart {
       this.text(String(inside + between), x + w / 2, y(inside + between) - 4, "#f0eee7", "center");
       this.text(i === 7 ? (this.small ? "7+" : "7 or more") : String(i), x + w / 2, b.b + 15, "#aab5c1", "center");
     });
-    if (count[0][1]) this.tag("Between groups", this.small ? b.l : b.l + step * 0.5, this.small ? b.t + 6 : y(count[0][0] + count[0][1]) - 19, "#e5bc6f", this.small ? "left" : "center");
+    if (count[0][1]) this.tag(`Between groups: ${count[0][1]}`, this.small ? b.l : b.l + step * 0.5, this.small ? b.t + 6 : y(count[0][0] + count[0][1]) - 19, "#e5bc6f", this.small ? "left" : "center");
   }
   // Handshakes on a scale where each mark is ten times the one before.
   ruler() {
@@ -2606,8 +2672,8 @@ class Chart {
       g.fillRect(x(10 ** i) - 0.5, y - 5, 1, 10);
       if (s && !(this.small && i === 3)) this.text(s, x(10 ** i), b.b + 15, "#aab5c1", i === 0 ? "left" : i === 9 ? "right" : "center");
     });
-    for (const [v, colour, name, align] of [[4.57, "#e5bc6f", this.small ? "Measured: 4.57" : "Facebook, estimated from its friendships: 4.57", "left"], [Runs.neighboursOnly(1.59e9), "#aab5c1", this.small ? "Neighbours only: 96 million" : "Neighbour links only, by the town’s arithmetic: about 96 million", "right"]]) {
-      const up = align === "left" ? b.t + 12 : b.t + (b.b - b.t) * 0.48;
+    for (const [row, [v, colour, name, align]] of [[4.57, "#e5bc6f", this.small ? "Measured: 4.57" : "Facebook, estimated from its friendships: 4.57", "left"], [Runs.neighboursOnly(1.59e9), "#aab5c1", this.small ? "Neighbours only: 96 million" : "Links to the next group only: about 96 million", "right"], [Runs.oneLongEach(1.59e9), "#82a6ff", this.small ? "One long link per group: 31" : "One long link for each group: about 31", "left"]].entries()) {
+      const up = b.t + 12 + [0, 0.56, 0.28][row] * (b.b - b.t);
       const stem = new Path2D();
       stem.moveTo(x(v), y);
       stem.lineTo(x(v), up - 9);
@@ -2673,11 +2739,13 @@ let mode = null, sceneKey = "near", scene = scenes.near;
 let net, pass = null, run = null, world = null, time = 0, limit = 1;
 let ends = [21, 122], picking = null, tool = "pick", cursor = null, note = "";
 let chapter = 0, partIndex = 0, waiting = false, guess = null;
+const guesses = {}; // the guess locked in for each chapter
 let since = 0; // seconds since the run on the stage finished
 let playing = !reduced.matches, frameId = 0, shown = -1, previous = 0, lastText = 0;
 // Experiment keeps its own settings between visits.
 const usual = { groups: 20, long: 5, share: 70, need: 1, seed: 8 };
 const lab = { ...usual };
+let kept = null; // the reader's own network in Experiment, while another mode is open
 let baseline = null; // the reach curve of the town with no long links
 
 const colourOf = (i) => {
@@ -2746,8 +2814,8 @@ function strip() {
     chart.reach({ curves, t: time, total: net.n, span: scene.club ? Math.max(6, pass.last) : Math.max(26, pass.last) });
   } else if (c === "collapse") {
     const town = mode === "experiment" ? { groups: lab.groups, share: lab.share / 100, seed: lab.seed } : {}, most = mode === "experiment" ? 60 : 40;
-    const now = scene.grow ? null : { long: longCount(), average: pass.average, closed: pass.closed };
-    chart.collapse(Runs.collapse(town, most), scene.grow ? { upto: Math.floor(time + 1e-6) } : { now });
+    const now = scene.grow ? null : { long: longCount(), average: pass.average, closed: pass.closed, lost: pass.lost };
+    chart.collapse(Runs.collapse(town, most), scene.grow ? { upto: Math.floor(time + 1e-6) } : { now, digits: scene.tap || mode === "experiment" ? 2 : 1 });
   } else if (c === "cut") chart.cut(world.runs, time);
   else if (c === "shared") chart.shared(net);
   else if (c === "ruler") chart.ruler();
@@ -2767,7 +2835,7 @@ const strips = {
   cut: ["People in the largest piece", "180 means the town is whole."],
   shared: ["Friends the two ends of a link share", "Height is the number of links. Brass: links between groups."],
   ruler: ["Handshakes between an average pair", "In 1.59 billion people. Each mark is ten times the last."],
-  closed: ["Friends who are friends", "Of all pairs of neighbours a point has, the share that are linked too."],
+  closed: ["Friends who are friends", "Of all pairs of neighbours each one has, the share that are linked too."],
   busy: ["Shortest chains using each link", "Counted just before it is cut, out of 561 pairs of members."],
   jobs: ["How often they see the contact", "Share of 54 people."],
   habits: ["People who have joined in", "Counted after each round."],
@@ -2783,25 +2851,37 @@ function measures() {
     const c = Runs.collapse(), k = run.done;
     return [["Long links", String(k)], ["Average handshakes", c.average[k].toFixed(1)], ["Friends are friends", percent(c.closed[k])], ["All links", String(net.links.length)]];
   }
+  if (scene.focus !== undefined) {
+    const { told, made } = tellings(scene.focus, time);
+    return [["People told", `${told} of ${net.size}`], ["Times told", String(made)], ["Were news", String(told - 1)], ["Friends are friends", percent(pass.closed)]];
+  }
   const whole = pass.largest === net.n;
   return [
     ["A to B handshakes", pass.b === null ? "none picked" : pass.apart < 0 ? "no chain" : String(pass.apart)],
-    ["Average handshakes", pass.average.toFixed(scene.tap || mode === "experiment" ? 2 : 1)],
+    [pass.lost ? "Average, joined pairs" : "Average handshakes", pass.average.toFixed(scene.tap || mode === "experiment" ? 2 : 1)],
     ["Friends are friends", percent(pass.closed)],
     whole ? ["Links", String(net.links.length)] : ["Largest piece", `${pass.largest} of ${net.n}`],
   ];
 }
+// Inside one group: how many have the message, and how many times one member has told
+// another. Everyone tells all their friends in the round after they hear.
+function tellings(k, t) {
+  const round = Math.floor(t + 1e-6), people = [...net.near.keys()].filter((i) => net.group[i] === k), had = people.filter((i) => pass.when[i] <= round);
+  const made = people.filter((i) => pass.when[i] < round).reduce((s, i) => s + [...net.near[i].keys()].filter((f) => net.group[f] === k).length, 0);
+  return { told: had.length, made };
+}
 function numbers() {
   lastText = performance.now();
   shown = time;
-  measures().forEach(([name, value], i) => {
+  const now = measures();
+  now.forEach(([name, value], i) => {
     cells[i].firstChild.textContent = name;
     cells[i].lastChild.textContent = value;
   });
   const cuts = !!(run || sceneKey === "orders"), done = Math.floor(time + 1e-6);
   $("clockname").textContent = scene.lit && !run ? "All links lit" : scene.grow ? "Added" : cuts ? "Cut" : sceneKey === "jobs" ? "Person" : sceneKey === "habits" ? "Round" : "Handshake";
   $("clock").textContent = scene.lit && !run ? "" : String(done);
-  const list = measures().map((m) => m.join(": ")).join(". ");
+  const list = now.map((m) => m.join(": ")).join(". ");
   $("description").textContent = `${world ? world.about : scene.club ? "A network of 34 people and their friendships." : `${net.n} people in ${net.groups} groups round a ring.`} ${list}.`;
   if (time >= limit && guess !== null && !waiting) settle();
 }
@@ -2839,9 +2919,9 @@ function tick(now) {
 }
 function play(on) {
   playing = on;
-  const b = $("pause"), done = time >= limit;
+  const b = $("pause"), done = time >= limit && !waiting;
   b.innerHTML = icon(on ? "pause" : "play");
-  b.title = on ? "Pause" : done ? "Run it again" : "Play";
+  b.title = on ? "Pause" : reduced.matches ? (done ? "Back to the start" : "Show the end") : done ? "Run it again" : "Play";
   b.setAttribute("aria-label", b.title);
   cancelAnimationFrame(frameId);
   previous = performance.now();
@@ -2849,12 +2929,13 @@ function play(on) {
   numbers();
   if (on) frameId = requestAnimationFrame(tick);
 }
-// Every scene that opens starts by itself, unless motion is reduced; then it opens finished.
+// Every scene that opens starts by itself, unless motion is reduced; then it opens
+// finished, and Play and Step take it back to the start and through it round by round.
 const start = () => {
   if (reduced.matches && !waiting) advance(limit);
   play(!reduced.matches);
 };
-function open(key, custom = null) {
+function open(key, custom = null, still = false) {
   sceneKey = key;
   scene = custom || scenes[key];
   time = since = 0;
@@ -2872,7 +2953,7 @@ function open(key, custom = null) {
     net = run.net;
     limit = run.limit;
   } else {
-    net = Runs.build(scene);
+    net = scene.net || Runs.build(scene);
     ends = scene.club ? [0, 33] : scene.ends || Runs.FAR;
     restart(scene.need);
   }
@@ -2883,11 +2964,12 @@ function open(key, custom = null) {
   $("charttitle").textContent = name;
   $("charthint").textContent = hint;
   $("view").setAttribute("aria-label", (world ? world.about : "People standing in groups, joined by links.") + (isTap() ? " Arrow keys choose a person, Enter picks them." : ""));
-  start();
+  still ? play(false) : start();
 }
 function restart(need = 1) {
   pass = new Runs.Pass(net, ends[0], need > 1 ? null : ends[1], need);
   limit = pass.b !== null && pass.apart > 0 ? pass.last : pass.limit;
+  if (scene.stop) limit = scene.stop;
   if (scene.lit) limit = 1;
   since = 0;
   time = scene.lit ? 1 : 0;
@@ -2898,6 +2980,7 @@ $("reset").onclick = () => again();
 $("pause").onclick = () => {
   if (waiting) return decide("");
   if (playing) return play(false);
+  if (reduced.matches) return time >= limit ? rewind() : (advance(limit), play(false));
   // A scene with every link lit has nothing to play until a message is sent.
   if (scene.lit) {
     scene = { ...scene, lit: false };
@@ -2908,14 +2991,18 @@ $("pause").onclick = () => {
   play(true);
 };
 function replay() {
-  const kept = guess;
-  open(sceneKey, sceneKey === "custom" ? scene : null);
-  guess = kept;
-  if (reduced.matches) return;
-  play(true);
+  open(sceneKey);
+}
+// Back to the start, standing still.
+function rewind() {
+  if (scene.lit) (scene = { ...scene, lit: false }), restart();
+  else if (run || world) return open(sceneKey, null, true);
+  time = since = 0;
+  play(false);
 }
 $("step").onclick = () => {
   if (waiting) return decide("");
+  if (time >= limit) return rewind();
   play(false);
   advance(Math.floor(time + 1e-6) + 1 - time);
   play(false);
@@ -2974,6 +3061,7 @@ function cutLink(l) {
 }
 function announce(text) {
   note = text;
+  if (mode === "experiment" && net) synced();
   const to = mode === "experience" ? $("caption") : mode === "understand" ? $("prompt") : mode === "experiment" ? $("verdict") : $("partprompt");
   to.textContent = text;
 }
@@ -3078,8 +3166,8 @@ function lesson() {
   $("prompt").textContent = l.prompt;
   $("predict").hidden = !l.ask;
   $("answer").textContent = "";
-  guess = null;
-  waiting = !!l.ask;
+  guess = guesses[chapter] ?? null;
+  waiting = !!l.ask && guess === null;
   if (l.ask) {
     $("ask").textContent = l.ask;
     $("guesses").replaceChildren(
@@ -3094,31 +3182,35 @@ function lesson() {
   $("actions").hidden = !l.actions;
   $("actions").replaceChildren(...(l.actions || []).map(([name, what]) => Object.assign(document.createElement("button"), { textContent: name, onclick: () => act(what) })));
   $("prev").disabled = chapter === 0;
-  $("next").innerHTML = (last ? "Experiment" : "Next chapter") + icon("right");
+  $("next").innerHTML = (last ? "Implications" : "Next chapter") + icon("right");
+  if (l.ask && !waiting) locked();
   open(l.key);
-  again = lesson;
+  again = () => (delete guesses[chapter], lesson());
 }
 // Chapter 6: cut a typical link of one kind. The middle one by effect, so that the
 // result is neither the best case nor the worst.
 function act(what) {
   if (what === "back") return lesson();
-  const from = pass.average, all = net.links.filter((l) => l.kind === what);
+  const all = net.links.filter((l) => l.kind === what);
   if (!all.length) return announce("No long links are left. Put them back to try again.");
   const load = net.traffic(), sorted = all.sort((a, b) => load.get(a) - load.get(b));
   cutLink(sorted[Math.floor(sorted.length / 2)]);
-  return from;
 }
 // A guess locks in, the run starts, and the answer appears when it ends.
 function decide(value) {
   waiting = false;
-  guess = value;
+  guess = guesses[chapter] = value;
+  locked();
+  start();
+}
+function locked() {
+  const value = guess;
   for (const b of $("guesses").children) {
     b.disabled = true;
     b.setAttribute("aria-pressed", String(b.dataset.guess === value));
   }
   $("prompt").textContent = lessons[chapter].prompt.replace("Make a guess first. Then watch", "Watch");
   $("answer").textContent = value ? "Locked in. Watch the figure and the chart." : "Running without a guess.";
-  start();
 }
 
 // Implications.
@@ -3144,9 +3236,11 @@ function toTop() {
   if (narrow.matches) scrollTo({ top: 0 });
 }
 $("prev").onclick = () => (chapter--, lesson(), toTop());
-$("next").onclick = () => (chapter === lessons.length - 1 ? switchMode("experiment") : (chapter++, lesson()), toTop());
+$("next").onclick = () => (chapter === lessons.length - 1 ? switchMode("implications") : (chapter++, lesson()), toTop());
 $("pprev").onclick = () => (partIndex--, part(), toTop());
 $("pnext").onclick = () => (partIndex === parts.length - 1 ? switchMode("experiment") : (partIndex++, part()), toTop());
+
+$("onward").onclick = () => (switchMode("understand"), toTop());
 
 // Experiment.
 const tools = {
@@ -3161,18 +3255,25 @@ function dials() {
   $("long-out").value = lab.long;
   $("share-out").value = lab.share + "%";
 }
-function experiment() {
+// The dial follows links added and cut by hand.
+function synced() {
+  lab.long = longCount();
+  dials();
+}
+// Without `own` it builds the town the dials describe; with it, the reader's own network is back.
+function experiment(own = null) {
   dials();
   waiting = false;
   open("custom", {
     town: { groups: lab.groups, share: lab.share / 100, seed: lab.seed },
     long: lab.long,
     need: lab.need,
-    ends: lab.groups === usual.groups ? Runs.FAR : [0, Math.floor(lab.groups / 2) * 9],
+    net: own?.net,
+    ends: own ? own.ends : lab.groups === usual.groups ? Runs.FAR : [0, Math.floor(lab.groups / 2) * 9],
     pace: 1.6,
     chart: "collapse",
   });
-  again = experiment;
+  again = () => experiment({ net, ends }); // the same network, cuts and added links included
   announce(
     lab.need > 1
       ? `It starts with A and three friends. It reaches ${pass.reached(1e9)} of ${net.n} people.`
@@ -3204,13 +3305,14 @@ for (const [id, weakest] of [["cutweak", true], ["cutstrong", false]])
 
 function switchMode(next) {
   if (next === mode) return;
+  if (mode === "experiment") kept = { net, ends };
   mode = next;
   waiting = false;
   guess = null;
   document.body.dataset.at = mode;
   for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
   for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== mode;
-  ({ experience: () => choose(opening.includes(sceneKey) ? sceneKey : "near"), understand: lesson, implications: part, experiment })[mode]();
+  ({ experience: () => choose(opening.includes(sceneKey) ? sceneKey : "near"), understand: lesson, implications: part, experiment: () => experiment(kept) })[mode]();
 }
 for (const b of document.querySelectorAll("[data-mode]")) b.onclick = () => switchMode(b.dataset.mode);
 new ResizeObserver(() => net && !playing && paint()).observe($("figure"));
